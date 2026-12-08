@@ -1,34 +1,236 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<title>ZEINO verify</title><style>
+<title>زينو — سبائك ذهب موثّقة · ZEINO Gold</title>
+<meta name="description" content="سبائك زينو من الذهب الخالص 995. لكل سبيكة رقمها الخاص وصفحة تحقّق رسمية على zeinogold.com.">
+<meta property="og:title" content="ZEINO · زينو — ذهب منذ 1964">
+<meta property="og:description" content="سبائك ذهب خالص 995، لكل سبيكة رقمها وصفحة تحقّق رسمية.">
+<meta property="og:image" content="https://zeinogold.com/assets/og.jpg">
+<meta name="theme-color" content="#14110d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" href="assets/fonts/plex-arabic-300.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Plex;src:url(assets/fonts/plex-arabic-300.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Plex;src:url(assets/fonts/plex-arabic-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Plex;src:url(assets/fonts/plex-arabic-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Plex;src:url(assets/fonts/plex-arabic-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--ink:#14110d;--ink2:#1d1913;--ivory:#f7f3ec;--sand:#ede5d6;--line:#d9cfbd;--gold:#b8913a;--gold2:#e2c475;--mute:#7d7466;--w:1180px}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:#1d1a1b;
- color:#f4efe2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.card{width:100%;max-width:420px;background:linear-gradient(160deg,#2a2627,#191617);border:1px solid #4a4030;
- border-radius:22px;padding:30px 24px 22px;text-align:center;box-shadow:0 20px 60px #0008}
-.brand{font-family:"Arial Black",Arial,sans-serif;font-weight:900;font-size:40px;letter-spacing:8px;
- background:linear-gradient(180deg,#ffe27a,#d9a520 55%,#a8780f);-webkit-background-clip:text;background-clip:text;color:transparent}
-.since{color:#bfae84;font-size:13px;letter-spacing:3px;margin-top:2px}
-.badge{margin:26px auto 8px;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:46px}
-.ok .badge{background:#1f7a3f;box-shadow:0 0 0 6px #1f7a3f33}
-.bad .badge{background:#a32020;box-shadow:0 0 0 6px #a3202033}
-h1{font-size:23px;margin-top:10px}.en{color:#b9b2a3;font-size:14px;margin-top:3px;direction:ltr}
-.num{margin:22px 0 6px;background:#0f0d0e;border:1px dashed #d9a520;border-radius:14px;padding:14px}
-.num small{display:block;color:#bfae84;font-size:12px;letter-spacing:1px}
-.num b{display:block;font-family:"Courier New",monospace;font-size:30px;letter-spacing:3px;color:#ffd34d;margin-top:4px;direction:ltr}
-table{width:100%;margin-top:14px;border-collapse:collapse;font-size:15px}
-td{padding:9px 4px;border-bottom:1px solid #3a3330}td:first-child{color:#bfae84;text-align:start}td:last-child{text-align:end;font-weight:600}
-.note{margin-top:18px;font-size:13.5px;line-height:1.7;color:#d8d0bf;background:#ffffff0d;border-radius:12px;padding:12px}
-.note .en{font-size:12px;line-height:1.5;margin-top:6px}
-.host{direction:ltr;display:inline-block;color:#ffd34d;font-weight:700}
-.ig{display:inline-block;margin-top:18px;color:#f4efe2;text-decoration:none;border:1px solid #4a4030;border-radius:99px;padding:8px 18px;font-size:14px}
-</style></head>
-<body><main class="card ok">
-<div class="brand">ZEINO</div><div class="since">SINCE 1964</div>
-<h1 style="margin-top:26px">تحقّق من قطعتك</h1><div class="en">Verify your piece</div>
-<div class="note">امسح رمز QR الموجود على كرت القطعة. كل قطعة زينو إلها رابط خاص فيها بيعرض رقمها التسلسلي.
-<div class="en">Scan the QR code on your card. Every ZEINO piece has its own link that shows its serial number.</div></div>
-<a class="ig" href="https://www.instagram.com/zeino_jewelry">Instagram · zeino_jewelry</a>
-</main></body></html>
+html{scroll-behavior:smooth}
+body{font-family:Plex,"Segoe UI",Tahoma,sans-serif;font-weight:400;background:var(--ivory);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.7}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 28px}
+.eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500}
+[dir=rtl] .eyebrow{letter-spacing:0;font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border:1px solid currentColor;font-size:15px;font-weight:500;transition:.3s;cursor:pointer;background:none;font-family:inherit;color:inherit}
+.btn.solid{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn.solid:hover{background:var(--gold2);border-color:var(--gold2)}
+.btn.ghost:hover{background:#ffffff12}
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:20;transition:.35s;color:#f3ead7}
+nav .wrap{display:flex;align-items:center;height:78px;gap:36px}
+nav .logo svg{height:20px;width:auto;fill:currentColor;display:block}
+nav ul{display:flex;gap:30px;list-style:none;font-size:14.5px;margin-inline-start:auto}
+nav ul a{opacity:.82;transition:.2s}nav ul a:hover{opacity:1;color:var(--gold2)}
+nav .lang{font-size:13px;border:1px solid #ffffff40;padding:6px 12px;cursor:pointer;background:none;color:inherit;font-family:inherit}
+nav.solid{background:#14110dee;backdrop-filter:blur(10px);box-shadow:0 1px 0 #ffffff14}
+/* hero */
+.hero{min-height:100vh;background:radial-gradient(ellipse 60% 55% at 30% 52%,#3b2e17 0%,#1b160f 45%,var(--ink) 75%);color:#f3ead7;position:relative;overflow:hidden;display:flex;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:40px;padding-top:110px;padding-bottom:110px;width:100%}
+.hero h1{font-weight:300;font-size:clamp(44px,6.2vw,86px);line-height:1.12;margin:18px 0 22px}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p{font-size:18px;color:#cfc3ab;max-width:30em;font-weight:300}
+.hero .cta{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap}
+.stage{position:relative;height:min(68vh,620px)}
+.stage img{position:absolute;filter:drop-shadow(0 40px 50px #000a)}
+.stage .b1{height:88%;top:4%;inset-inline-start:8%;transform:rotate(-7deg);animation:float 7s ease-in-out infinite;z-index:2}
+.stage .b2{height:72%;top:22%;inset-inline-start:50%;transform:rotate(8deg);animation:float 7s ease-in-out -3.5s infinite;z-index:1;filter:drop-shadow(0 40px 50px #000a) brightness(.82)}
+.stage::before{content:"";position:absolute;inset:12% 10%;background:radial-gradient(circle,#e2c47533 0%,transparent 62%);filter:blur(20px)}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.facts{position:absolute;bottom:0;inset-inline:0;border-top:1px solid #ffffff1a}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr);padding:22px 28px;gap:20px;font-size:14px;color:#bfb39a}
+.facts b{color:#f3ead7;font-weight:500;display:block;font-size:15px}
+/* sections */
+section{padding:130px 0}
+.head{max-width:640px;margin-bottom:64px}
+.head h2{font-weight:300;font-size:clamp(34px,4vw,52px);line-height:1.2;margin:14px 0 16px}
+.head p{color:var(--mute);font-size:17px}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.bar{background:var(--sand);padding:46px 40px 40px;position:relative;overflow:hidden;transition:.4s}
+.bar:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px #4a3a1c55}
+.bar .img{height:360px;display:flex;align-items:center;justify-content:center;margin-bottom:34px}
+.bar .img img{max-height:100%;filter:drop-shadow(0 24px 30px #3b2c1255)}
+.bar .w{font-size:58px;font-weight:300;line-height:1}
+.bar .w small{font-size:20px;color:var(--mute);margin-inline-start:6px}
+.bar dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;margin-top:26px;font-size:15px;border-top:1px solid var(--line);padding-top:22px}
+.bar dt{color:var(--mute)}
+.verify{background:var(--ink);color:#f3ead7}
+.verify .head p{color:#a99d85}
+.vgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:70px 1fr;padding:28px 0;border-top:1px solid #ffffff1c}
+.steps li:last-child{border-bottom:1px solid #ffffff1c}
+.steps li::before{content:counter(s,decimal-leading-zero);font-size:30px;font-weight:300;color:var(--gold2);line-height:1.2}
+.steps h3{font-weight:500;font-size:19px;margin-bottom:6px}
+.steps p{color:#a99d85;font-size:15.5px}
+.warn{margin-top:30px;padding:18px 22px;border:1px solid #a3343455;background:#a3343414;color:#efc8c8;font-size:15px}
+.phone{width:300px;margin:0 auto;border-radius:44px;background:#0b0907;padding:14px;box-shadow:0 0 0 1px #ffffff1f,0 50px 80px -20px #000}
+.screen{border-radius:32px;background:linear-gradient(165deg,#2a2627,#191617);padding:34px 20px 26px;text-align:center;min-height:540px}
+.screen .bn{font-family:"Arial Black",sans-serif;font-size:26px;letter-spacing:6px;background:linear-gradient(180deg,#ffe27a,#d9a520 55%,#a8780f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.screen .ok{width:64px;height:64px;border-radius:50%;background:#1f7a3f;margin:24px auto 10px;display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 0 0 6px #1f7a3f33}
+.screen h4{font-weight:500;font-size:17px}
+.screen .sn{margin:18px 0;border:1px dashed #d9a520;border-radius:12px;padding:12px;background:#0f0d0e}
+.screen .sn small{display:block;color:#bfae84;font-size:11px}
+.screen .sn b{font-family:"Courier New",monospace;font-size:22px;color:#ffd34d;letter-spacing:2px}
+.screen .row{display:flex;justify-content:space-between;font-size:13px;padding:8px 2px;border-bottom:1px solid #3a3330;color:#d8d0bf}
+.screen .row span:first-child{color:#bfae84}
+.screen .url{margin-top:16px;font-size:12px;color:#9a8f79}
+.heritage{background:var(--ivory);text-align:center}
+.year{font-size:clamp(110px,18vw,240px);font-weight:300;line-height:1;color:transparent;-webkit-text-stroke:1px var(--gold);letter-spacing:.02em}
+.heritage p{max-width:620px;margin:26px auto 0;color:var(--mute);font-size:18px}
+footer{background:var(--ink2);color:#a99d85;padding:70px 0 40px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-end}
+footer .logo svg{height:24px;fill:#f3ead7}
+footer .mono{height:56px;margin-bottom:22px;opacity:.9}
+footer a:hover{color:var(--gold2)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.stage img{animation:none}}
+@media (max-width:900px){
+ nav ul{display:none}
+ .hero .wrap,.vgrid,.bars{grid-template-columns:1fr}
+ .stage{height:420px;order:-1}
+ .facts .wrap{grid-template-columns:1fr;gap:6px;font-size:13px}
+ .facts{position:static}
+ .hero{flex-direction:column;justify-content:center}
+ section{padding:90px 0}
+ .bar .img{height:280px}
+}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap">
+ <a class="logo" href="#top" aria-label="ZEINO"><svg viewBox="0 -1490 9031 1490" role="img" aria-label="ZEINO"><path d="M50 0V-312L607 -959Q646 -1004 685.5 -1048.5Q725 -1093 767 -1138H64V-1490H1280V-1178L730 -528Q693 -484 654.0 -440.0Q615 -396 575 -352H1286V0ZM2112.32 0V-1490H3266.32V-1138H2528.32V-914H3209.32V-574H2528.32V-352H3266.32V0ZM4518.64 -1490V0H4102.64V-1490ZM5374.960000000001 0V-1490H5798.960000000001L6161.960000000001 -905Q6187.960000000001 -863 6229.960000000001 -787.0Q6271.960000000001 -711 6315.960000000001 -631Q6312.960000000001 -721 6311.960000000001 -806.0Q6310.960000000001 -891 6310.960000000001 -944V-1490H6726.960000000001V0H6302.960000000001L5963.960000000001 -544Q5931.960000000001 -595 5885.460000000001 -676.5Q5838.960000000001 -758 5785.960000000001 -855Q5789.960000000001 -754 5790.460000000001 -671.5Q5790.960000000001 -589 5790.960000000001 -544V0ZM8267.28 24Q8064.280000000001 24 7899.780000000001 -65.0Q7735.280000000001 -154 7639.280000000001 -325.5Q7543.280000000001 -497 7543.280000000001 -744Q7543.280000000001 -993 7639.280000000001 -1165.0Q7735.280000000001 -1337 7899.780000000001 -1425.5Q8064.280000000001 -1514 8267.28 -1514Q8470.28 -1514 8634.28 -1425.5Q8798.28 -1337 8894.78 -1165.0Q8991.28 -993 8991.28 -744Q8991.28 -496 8894.78 -324.5Q8798.28 -153 8634.28 -64.5Q8470.28 24 8267.28 24ZM8267.28 -336Q8414.28 -336 8492.78 -443.5Q8571.28 -551 8571.28 -744Q8571.28 -938 8492.78 -1046.0Q8414.28 -1154 8267.28 -1154Q8121.280000000001 -1154 8042.280000000001 -1046.0Q7963.280000000001 -938 7963.280000000001 -744Q7963.280000000001 -551 8042.280000000001 -443.5Q8121.280000000001 -336 8267.28 -336Z"/></svg></a>
+ <ul>
+  <li><a href="#bars" data-i="nav_bars">السبائك</a></li>
+  <li><a href="#verify" data-i="nav_verify">التحقّق</a></li>
+  <li><a href="#heritage" data-i="nav_story">قصتنا</a></li>
+  <li><a href="#contact" data-i="nav_contact">تواصل</a></li>
+ </ul>
+ <button class="lang" id="lang">English</button>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+ <div>
+  <div class="eyebrow" data-i="eyebrow">منذ 1964</div>
+  <h1 data-i="h1" data-html>ذهبٌ<br><em>يُعرَف برقمه.</em></h1>
+  <p data-i="lead">سبائك زينو من الذهب الخالص عيار 995. لكل سبيكة رقمٌ محفورٌ عليها، وبطاقةٌ مختومة، وصفحةُ تحقّقٍ رسمية تثبت أصالتها.</p>
+  <div class="cta">
+   <a class="btn solid" href="#verify" data-i="cta_verify">تحقّق من سبيكتك</a>
+   <a class="btn ghost" href="#bars" data-i="cta_bars">اكتشف السبائك</a>
+  </div>
+ </div>
+ <div class="stage" aria-hidden="true">
+  <img class="b1" src="assets/bar-front.webp" alt="">
+  <img class="b2" src="assets/bar-back.webp" alt="">
+ </div>
+</div>
+<div class="facts"><div class="wrap">
+ <div><b data-i="f1t">ذهب خالص 995</b><span data-i="f1">نقاءٌ مضمون في كل غرام</span></div>
+ <div><b data-i="f2t">رقمٌ لكل سبيكة</b><span data-i="f2">محفورٌ على السبيكة ومطبوعٌ على بطاقتها</span></div>
+ <div><b data-i="f3t">تحقّقٌ رسمي</b><span data-i="f3" data-html>صفحةٌ خاصة لكل قطعة على <span class="ltr">zeinogold.com</span></span></div>
+</div></div>
+</header>
+
+<section id="bars"><div class="wrap">
+ <div class="head rv">
+  <div class="eyebrow" data-i="bars_eye">المجموعة</div>
+  <h2 data-i="bars_h">سبائك زينو</h2>
+  <p data-i="bars_p">تُسكّ كل سبيكة بوجهٍ يحمل شعار زينو، وتُحفظ في بطاقةٍ مختومة تحمل رقمها ورمز التحقّق الخاص بها.</p>
+ </div>
+ <div class="bars">
+  <article class="bar rv">
+   <div class="img"><img src="assets/card-10.webp" alt="ZEINO 10 g gold bar card" loading="lazy"></div>
+   <div class="w"><span class="ltr">10</span><small data-i="gram">غرام</small></div>
+   <dl><dt data-i="purity">النقاء</dt><dd class="ltr">995 · 24K</dd><dt data-i="size">المقاس</dt><dd class="ltr">18 × 31 mm</dd><dt data-i="serial">الرقم</dt><dd class="ltr">ZB10-00000</dd></dl>
+  </article>
+  <article class="bar rv">
+   <div class="img"><img src="assets/card-20.webp" alt="ZEINO 20 g gold bar card" loading="lazy"></div>
+   <div class="w"><span class="ltr">20</span><small data-i="gram">غرام</small></div>
+   <dl><dt data-i="purity">النقاء</dt><dd class="ltr">995 · 24K</dd><dt data-i="size">المقاس</dt><dd class="ltr">21 × 35 mm</dd><dt data-i="serial">الرقم</dt><dd class="ltr">ZB20-00000</dd></dl>
+  </article>
+ </div>
+</div></section>
+
+<section class="verify" id="verify"><div class="wrap vgrid">
+ <div>
+  <div class="head rv" style="margin-bottom:34px">
+   <div class="eyebrow" data-i="v_eye">التحقّق</div>
+   <h2 data-i="v_h">ثلاث خطوات لتتأكّد</h2>
+   <p data-i="v_p">لا تحتاج أي تطبيق. كاميرا الهاتف تكفي.</p>
+  </div>
+  <ol class="steps rv">
+   <li><div><h3 data-i="s1h">امسح الرمز</h3><p data-i="s1">امسح رمز QR الموجود على ظهر بطاقة السبيكة.</p></div></li>
+   <li><div><h3 data-i="s2h">تأكّد من العنوان</h3><p data-i="s2" data-html>يجب أن تفتح الصفحة على <b class="ltr">zeinogold.com</b> فقط، وليس أي عنوان آخر.</p></div></li>
+   <li><div><h3 data-i="s3h">طابِق الرقم</h3><p data-i="s3">الرقم على الصفحة = الرقم على البطاقة = الرقم المحفور على السبيكة.</p></div></li>
+  </ol>
+  <div class="warn rv" data-i="warn">إذا ظهرت «غير موثّق» أو «ملغى»، أو اختلف أي رقم، فلا تشترِ القطعة وتواصل معنا.</div>
+ </div>
+ <div class="phone rv" aria-hidden="true"><div class="screen">
+  <div class="bn">ZEINO</div><div style="color:#bfae84;font-size:11px;letter-spacing:3px">SINCE 1964</div>
+  <div class="ok">✓</div>
+  <h4>منتج أصلي موثّق من زينو</h4>
+  <div class="sn"><small>الرقم التسلسلي · SERIAL No.</small><b>ZB10-00001</b></div>
+  <div class="row"><span>المنتج</span><span>سبيكة ذهب</span></div>
+  <div class="row"><span>الوزن</span><span class="ltr">10 g</span></div>
+  <div class="row"><span>العيار</span><span class="ltr">995 (24K)</span></div>
+  <div class="url ltr">🔒 zeinogold.com/c/••••••••</div>
+ </div></div>
+</div></section>
+
+<section class="heritage" id="heritage"><div class="wrap rv">
+ <div class="eyebrow" data-i="h_eye">قصتنا</div>
+ <div class="year ltr">1964</div>
+ <p data-i="h_p">اسمٌ عائليّ في الذهب منذ 1964. نصنع اليوم سبائك تحمل الاسم نفسه، بثقةٍ يمكن لكل مشترٍ أن يتحقّق منها بنفسه.</p>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+ <div>
+  <img class="mono" src="assets/monogram.png" alt="">
+  <a class="logo" href="#top" aria-label="ZEINO"><svg viewBox="0 -1490 9031 1490" role="img" aria-label="ZEINO"><path d="M50 0V-312L607 -959Q646 -1004 685.5 -1048.5Q725 -1093 767 -1138H64V-1490H1280V-1178L730 -528Q693 -484 654.0 -440.0Q615 -396 575 -352H1286V0ZM2112.32 0V-1490H3266.32V-1138H2528.32V-914H3209.32V-574H2528.32V-352H3266.32V0ZM4518.64 -1490V0H4102.64V-1490ZM5374.960000000001 0V-1490H5798.960000000001L6161.960000000001 -905Q6187.960000000001 -863 6229.960000000001 -787.0Q6271.960000000001 -711 6315.960000000001 -631Q6312.960000000001 -721 6311.960000000001 -806.0Q6310.960000000001 -891 6310.960000000001 -944V-1490H6726.960000000001V0H6302.960000000001L5963.960000000001 -544Q5931.960000000001 -595 5885.460000000001 -676.5Q5838.960000000001 -758 5785.960000000001 -855Q5789.960000000001 -754 5790.460000000001 -671.5Q5790.960000000001 -589 5790.960000000001 -544V0ZM8267.28 24Q8064.280000000001 24 7899.780000000001 -65.0Q7735.280000000001 -154 7639.280000000001 -325.5Q7543.280000000001 -497 7543.280000000001 -744Q7543.280000000001 -993 7639.280000000001 -1165.0Q7735.280000000001 -1337 7899.780000000001 -1425.5Q8064.280000000001 -1514 8267.28 -1514Q8470.28 -1514 8634.28 -1425.5Q8798.28 -1337 8894.78 -1165.0Q8991.28 -993 8991.28 -744Q8991.28 -496 8894.78 -324.5Q8798.28 -153 8634.28 -64.5Q8470.28 24 8267.28 24ZM8267.28 -336Q8414.28 -336 8492.78 -443.5Q8571.28 -551 8571.28 -744Q8571.28 -938 8492.78 -1046.0Q8414.28 -1154 8267.28 -1154Q8121.280000000001 -1154 8042.280000000001 -1046.0Q7963.280000000001 -938 7963.280000000001 -744Q7963.280000000001 -551 8042.280000000001 -443.5Q8121.280000000001 -336 8267.28 -336Z"/></svg></a>
+  <p style="margin-top:14px" data-i="foot">سبائك ذهب موثّقة · منذ 1964</p>
+ </div>
+ <div style="text-align:end">
+  <p><a href="https://www.instagram.com/zeino_jewelry" rel="noopener">Instagram · <span class="ltr">@zeino_jewelry</span></a></p>
+  <p class="ltr" style="margin-top:6px">zeinogold.com</p>
+  <p style="margin-top:20px;opacity:.6" class="ltr">© <span id="yr"></span> ZEINO</p>
+ </div>
+</div></footer>
+
+<script>
+const EN={nav_bars:"Bars",nav_verify:"Verify",nav_story:"Our story",nav_contact:"Contact",eyebrow:"Since 1964",
+h1:"Gold,<br><em>known by its number.</em>",lead:"ZEINO bars in 995 fine gold. Every bar carries an engraved number, a sealed card and its own official verification page.",
+cta_verify:"Verify your bar",cta_bars:"Discover the bars",f1t:"995 fine gold",f1:"Purity guaranteed in every gram",f2t:"A number for every bar",f2:"Engraved on the bar, printed on its card",
+f3t:"Official verification",f3:'A page for every piece on <span class="ltr">zeinogold.com</span>',bars_eye:"The collection",bars_h:"ZEINO bars",
+bars_p:"Each bar is struck with the ZEINO face and sealed in a card that carries its number and its own verification code.",gram:"grams",purity:"Purity",size:"Size",serial:"Number",
+v_eye:"Verification",v_h:"Three steps to be sure",v_p:"No app needed. Your phone camera is enough.",s1h:"Scan the code",s1:"Scan the QR code on the back of the bar's card.",
+s2h:"Check the address",s2:'The page must open on <b class="ltr">zeinogold.com</b> only, never any other address.',s3h:"Match the number",s3:"The number on the page = the number on the card = the number engraved on the bar.",
+warn:"If you see “NOT VERIFIED” or “CANCELLED”, or any number differs, do not buy the piece and contact us.",h_eye:"Our story",
+h_p:"A family name in gold since 1964. Today we make bars that carry the same name, with a trust every buyer can check for themselves.",foot:"Verified gold bars · Since 1964"};
+const AR={};document.querySelectorAll('[data-i]').forEach(e=>AR[e.dataset.i]=e.innerHTML);
+function setLang(l){const en=l==='en';document.documentElement.lang=l;document.documentElement.dir=en?'ltr':'rtl';
+ document.querySelectorAll('[data-i]').forEach(e=>{const v=(en?EN:AR)[e.dataset.i];if(v!=null)e.innerHTML=v});
+ document.getElementById('lang').textContent=en?'العربية':'English';try{localStorage.setItem('zl',l)}catch(e){}}
+document.getElementById('lang').onclick=()=>setLang(document.documentElement.lang==='en'?'ar':'en');
+try{if(localStorage.getItem('zl')==='en')setLang('en')}catch(e){}
+document.getElementById('yr').textContent=new Date().getFullYear();
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
