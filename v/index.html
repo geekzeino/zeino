@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#14110d"><link rel="icon" href="/assets/favicon.png">
 <link rel="preload" href="/assets/fonts/plex-arabic-300.woff2" as="font" type="font/woff2" crossorigin>
-<title>ZEINO · تحقّق من قطعتك · Verify</title><style>
+<title>ZEINO · تحقّق من سبيكتك · Verify</title><style>
 @font-face{font-family:Plex;src:url(/assets/fonts/plex-arabic-300.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:Plex;src:url(/assets/fonts/plex-arabic-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Plex;src:url(/assets/fonts/plex-arabic-500.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -135,59 +135,37 @@ footer p{margin-top:4px}
 <main>
 <section class="hero"><div class="wrap">
 <div class="eyebrow">التحقّق من الأصالة</div>
-<h1>تحقّق من قطعتك</h1><div class="sub">Verify your ZEINO piece</div>
-<p class="lead">ثلاث خطوات، أقلّ من دقيقة.</p>
+<h1>تحقّق من سبيكتك</h1><div class="sub">Verify your ZEINO bar</div>
+<p class="lead">اكتب الرقم المحفور على السبيكة، وخلال ثوانٍ تعرف إن كانت من زينو.</p>
 </div></section>
 <section class="body"><div class="wrap">
 
-<div class="step"><h2><i>1</i><span>ما نوع القطعة؟<small>What is it?</small></span></h2>
-<div class="picks">
- <button type="button" class="pick" data-g="bar"><span class="ico-bar"></span><b>سبيكة ذهب</b><small>Gold bar · 10 g · 20 g</small></button>
- <button type="button" class="pick" data-g="lira"><span class="ico-coin"></span><b>ليرة ذهب</b><small>Gold lira</small></button>
-</div></div>
+<div class="step"><h2><i>1</i><span>ابحث عن الرقم على السبيكة<small>Find the number on the bar</small></span></h2>
+<div class="stage"><div class="mock"><div class="bar"><div class="z">ZEINO</div><div class="w">FINE GOLD<br>995</div><div class="sn">&nbsp;</div><div class="cd"><svg class="arrow" viewBox="0 0 96 64" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><path d="M4 22h52V6l36 26-36 26V42H4z" fill="#e3261b" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>MZ0076A</div></div></div></div>
+<p class="tip">الرقم محفور على السبيكة نفسها، وهو <b>حروف وأرقام إنجليزية</b> مثل <b class="ltr">MZ0076A</b>.</p>
+<div class="en">The number is stamped on the bar itself: letters and digits, like MZ0076A.</div></div>
 
-<div class="step guide" id="g-bar"><h2><i>2</i><span>اقلب السبيكة وابحث عن الرمز<small>Turn the bar over, find the code</small></span></h2>
-<div class="stage"><div class="mock"><div class="bar"><div class="z">ZEINO</div><div class="w">20 g<br>FINE GOLD<br>995</div><div class="sn">No. ZB20-00001</div><div class="cd"><svg class="arrow" viewBox="0 0 96 64" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><path d="M4 22h52V6l36 26-36 26V42H4z" fill="#e3261b" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>XXXX XXXX</div></div></div></div>
-<p class="tip">الرمز محفور على <b>ظهر السبيكة</b> تحت الرقم التسلسلي، وهو <b>8 أحرف وأرقام إنجليزية</b>.</p>
-<div class="en">Engraved on the back of the bar, under the serial number: 8 letters and digits.</div></div>
-
-<div class="step guide" id="g-lira"><h2><i>2</i><span>اقلب بطاقة الليرة وابحث عن الرمز<small>Turn the card over, find the code</small></span></h2>
-<div class="stage"><div class="mock"><div class="lcard"><div class="z">ZEINO</div><div class="qr"></div><div class="sn">No. ZL8-00001</div><div class="cd"><svg class="arrow" viewBox="0 0 96 64" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><path d="M4 22h52V6l36 26-36 26V42H4z" fill="#e3261b" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>XXXX XXXX</div></div></div></div>
-<p class="tip">الرمز مطبوع على <b>ظهر بطاقة الليرة</b> تحت رمز QR، وهو <b>8 أحرف وأرقام إنجليزية</b>. ويمكنك بدلاً من ذلك أن تمسح رمز QR بكاميرا الهاتف.</p>
-<div class="en">Printed on the back of the card, under the QR. Or simply scan the QR with your phone camera.</div></div>
-
-<div class="step" id="step3"><h2><i>3</i><span>اكتب الرمز<small>Type the code</small></span></h2>
+<div class="step"><h2><i>2</i><span>اكتب الرقم<small>Type the number</small></span></h2>
 <form id="f" autocomplete="off" novalidate>
-<input id="code" maxlength="9" placeholder="XXXX XXXX" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off" enterkeyhint="go" aria-label="code">
-<div class="meta"><span>أحرف وأرقام إنجليزية فقط</span><span id="cnt">0/8</span></div>
+<input id="code" maxlength="14" placeholder="MZ0076A" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off" enterkeyhint="go" aria-label="number">
+<div class="meta"><span>اكتبه كما هو محفور تماماً</span><span id="cnt"></span></div>
 <button class="btn gold" id="go">تحقّق</button>
-<div class="ex"><span>مثال:</span><button type="button" data-c="HJGYNGQ6"><i>✓</i>رمز صحيح</button><button type="button" data-c="38V5K59M"><i>✕</i>رمز مزوّر</button></div>
+<div class="ex"><span>مثال:</span><button type="button" data-c="MZ0076A"><i>✓</i>رقم صحيح</button><button type="button" data-c="ZZ0000Z"><i>✕</i>رقم مزوّر</button></div>
 <div id="msg" role="alert"></div></form>
-<div class="callout">ستفتح صفحة القطعة. يجب أن يطابق الرقمُ التسلسلي فيها الرقمَ الموجود على قطعتك.
-<div class="en">The piece's page opens. Its serial must match the one on your piece.</div></div>
+<div class="callout">ستفتح صفحة السبيكة إن كانت من زينو. وإن ظهر «غير موثّق» فلا تشترِها قبل أن تتأكّد من زينو.
+<div class="en">The bar's page opens if it is a ZEINO bar. If it says NOT VERIFIED, do not buy it before checking with ZEINO.</div></div>
+<div class="callout" style="margin-top:14px">ليرات زينو تأتي في بطاقة زينو. للتأكّد من ليرة، <a href="tel:+963933693339" style="text-decoration:underline">اتصل بزينو</a>.
+<div class="en">ZEINO liras come in a ZEINO card. To check a lira, call ZEINO.</div></div>
 </div>
 
 </div></section>
 <script>
-var A="ABCDEFGHJKMNPQRSTVWXYZ23456789",i=document.getElementById("code"),m=document.getElementById("msg");
-document.querySelectorAll(".pick").forEach(function(b){b.addEventListener("click",function(){
- document.querySelectorAll(".pick").forEach(function(x){x.classList.toggle("on",x===b);});
- document.querySelectorAll(".guide").forEach(function(g){g.classList.toggle("on",g.id==="g-"+b.dataset.g);});
- document.getElementById("step3").classList.add("on");
- document.getElementById("g-"+b.dataset.g).scrollIntoView({behavior:"smooth",block:"start"});});});
-var cnt=document.getElementById("cnt"),go=document.getElementById("go");
+var i=document.getElementById("code"),m=document.getElementById("msg"),go=document.getElementById("go");
 function clean(v){return v.toUpperCase().replace(/[^A-Z0-9]/g,"");}
-i.addEventListener("input",function(){var c=clean(i.value).slice(0,8);
- i.value=c.length>4?c.slice(0,4)+" "+c.slice(4):c;
- cnt.textContent=c.length+"/8";cnt.classList.toggle("full",c.length===8);go.classList.toggle("ready",c.length===8);
- var bad="";for(var k=0;k<c.length;k++)if(A.indexOf(c[k])<0){bad=c[k];break;}
- m.textContent=bad?(/[0O1IL]/.test(bad)?"الرمز لا يحتوي O ولا 0 ولا I ولا 1 ولا L. أعد قراءة هذا الحرف: "+bad:"حرف غير مسموح: "+bad):"";});
+i.addEventListener("input",function(){var c=clean(i.value);if(i.value!==c)i.value=c;m.textContent="";go.classList.toggle("ready",c.length>=4);});
 document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();
  var c=clean(i.value);
- for(var k=0;k<c.length;k++){if(A.indexOf(c[k])<0){
-  m.textContent=/[0O1IL]/.test(c[k])?"الرمز لا يحتوي O ولا 0 ولا I ولا 1 ولا L. أعد قراءة الرمز.":"حرف غير مسموح: "+c[k];
-  i.focus();return;}}
- if(c.length!==8){m.textContent="الرمز 8 خانات بالضبط، وقد كتبت "+c.length+".";i.focus();return;}
+ if(c.length<4){m.textContent="اكتب الرقم كاملاً كما هو محفور على السبيكة.";i.focus();return;}
  m.textContent="";go.disabled=true;go.textContent="جارٍ التحقّق…";location.href="/c/"+c+"/";});
 document.querySelectorAll(".ex button").forEach(function(b){b.addEventListener("click",function(){
  i.value=b.dataset.c;i.dispatchEvent(new Event("input"));i.focus();});});
