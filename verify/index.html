@@ -103,7 +103,7 @@ document.querySelectorAll(".pick").forEach(function(b){b.addEventListener("click
  document.getElementById("step3").classList.add("on");
  document.getElementById("step2").scrollIntoView({behavior:"smooth",block:"start"});});});
 document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();
- var c=i.value.toUpperCase().replace(/[\s\-_.]/g,"");
+ var c=i.value.toUpperCase().replace(/[ _.-]/g,"");
  for(var k=0;k<c.length;k++){if(A.indexOf(c[k])<0){
   m.textContent=/[0O1IL]/.test(c[k])?"الرمز لا يحتوي O ولا 0 ولا I ولا 1 ولا L. أعد قراءة الرمز · Codes never use O, 0, I, 1 or L":"حرف غير مسموح: "+c[k]+" · Not allowed: "+c[k];
   i.focus();return;}}
