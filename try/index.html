@@ -54,13 +54,13 @@ h2{font-size:16px;margin-top:22px;text-align:start}
 .good .chip{border-color:#1f7a3f}.bad2 .chip{border-color:#a32020}
 </style>
 <h1 style="margin-top:20px">جرّب التحقّق بالرمز المحفور</h1><div class="en">Test: verify with the code engraved on the piece</div>
-<div class="bar"><div class="z">ZEINO</div><div class="w">20 g<br>FINE GOLD<br>995</div><div class="sn">No. ZB20-00000</div><div class="cd">DEMOGOLD</div></div>
+<div class="bar"><div class="z">ZEINO</div><div class="w">20 g<br>FINE GOLD<br>995</div><div class="sn">No. ZB20-00000</div><div class="cd">HJGY NGQ6</div></div>
 <div class="cap">ظهر السبيكة: الرقم التسلسلي ورمزٌ عشوائيّ من 8 أحرف محفوران بالليزر<br><bdi dir="ltr">Bar back: serial + random 8-character code, laser-engraved</bdi></div>
 <form id="f" autocomplete="off"><label for="code">اكتب الرمز المحفور على القطعة · <bdi dir="ltr">Type the code</bdi></label>
 <div class="row"><input id="code" maxlength="14" placeholder="XXXX XXXX" spellcheck="false" autocapitalize="characters"><button>تحقّق</button></div>
 <div id="msg"></div></form>
-<h2>✓ رموز صحيحة · <bdi dir="ltr">Good codes</bdi></h2><div class="chips good"><button type="button" class="chip" data-c="DEMOGOLD"><code>DEMOGOLD</code><span>سبيكة 20 غ · رقمها ZB20-00000<br><bdi dir="ltr">20 g bar</bdi></span></button><button type="button" class="chip" data-c="DEMOLIRA"><code>DEMOLIRA</code><span>ليرة ذهب · رقمها ZL8-00000<br><bdi dir="ltr">Gold lira</bdi></span></button><button type="button" class="chip" data-c="demo gold"><code>demo gold</code><span>الرمز نفسه بأحرف صغيرة ومسافة، ويُقبَل<br><bdi dir="ltr">Same code, lower case + space: accepted</bdi></span></button></div>
-<h2>✕ رموز خاطئة · <bdi dir="ltr">Bad codes</bdi></h2><div class="chips bad2"><button type="button" class="chip" data-c="DEMO2FAK"><code>DEMO2FAK</code><span>رمز غير مسجّل لدى زينو: مزوّر<br><bdi dir="ltr">Not in the register: fake</bdi></span></button><button type="button" class="chip" data-c="DEM0GOLD"><code>DEM0GOLD</code><span>صفر مكان حرف O: خطأ في الكتابة أو تزوير<br><bdi dir="ltr">Zero instead of O: typo or fake</bdi></span></button><button type="button" class="chip" data-c="DEMOVOID"><code>DEMOVOID</code><span>بطاقة ملغاة (مسروقة أو تالفة)<br><bdi dir="ltr">Cancelled code</bdi></span></button><button type="button" class="chip" data-c="DEMO12"><code>DEMO12</code><span>أقلّ من 8 أحرف: يُرفض قبل البحث<br><bdi dir="ltr">Too short: rejected</bdi></span></button></div>
+<h2>✓ رمز صحيح · <bdi dir="ltr">Good code</bdi></h2><div class="chips good"><button type="button" class="chip" data-c="HJGY NGQ6"><code>HJGY NGQ6</code><span>سبيكة 20 غ · رقمها التسلسلي ZB20-00000<br><bdi dir="ltr">20 g bar, serial ZB20-00000</bdi></span></button></div>
+<h2>✕ رمز مزوّر · <bdi dir="ltr">Fake code</bdi></h2><div class="chips bad2"><button type="button" class="chip" data-c="38V5 K59M"><code>38V5 K59M</code><span>رمز غير مسجّل لدى زينو: القطعة مزوّرة<br><bdi dir="ltr">Not in ZEINO's register: fake</bdi></span></button></div>
 <div class="note">اضغط أيّ رمز ليُكتب في الخانة، ثمّ اضغط «تحقّق». الصفحة الناتجة هي نفسها التي يراها الزبون.
 <div class="en">Tap a code to fill the box, then Verify. The result is exactly what a buyer would see.</div></div>
 <script>
