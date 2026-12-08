@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>ZEINO · تحقّق من قطعتك · Verify</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:#1d1a1b;
+ color:#f4efe2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:100%;max-width:420px;background:linear-gradient(160deg,#2a2627,#191617);border:1px solid #4a4030;
+ border-radius:22px;padding:30px 24px 22px;text-align:center;box-shadow:0 20px 60px #0008}
+.brand{font-family:"Arial Black",Arial,sans-serif;font-weight:900;font-size:40px;letter-spacing:8px;
+ background:linear-gradient(180deg,#ffe27a,#d9a520 55%,#a8780f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.since{color:#bfae84;font-size:13px;letter-spacing:3px;margin-top:2px}
+.badge{margin:26px auto 8px;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:46px}
+.ok .badge{background:#1f7a3f;box-shadow:0 0 0 6px #1f7a3f33}
+.bad .badge{background:#a32020;box-shadow:0 0 0 6px #a3202033}
+h1{font-size:23px;margin-top:10px}.en{color:#b9b2a3;font-size:14px;margin-top:3px;direction:ltr}
+.num{margin:22px 0 6px;background:#0f0d0e;border:1px dashed #d9a520;border-radius:14px;padding:14px}
+.num small{display:block;color:#bfae84;font-size:12px;letter-spacing:1px}
+.num b{display:block;font-family:"Courier New",monospace;font-size:30px;letter-spacing:3px;color:#ffd34d;margin-top:4px;direction:ltr}
+table{width:100%;margin-top:14px;border-collapse:collapse;font-size:15px}
+td{padding:9px 4px;border-bottom:1px solid #3a3330}td:first-child{color:#bfae84;text-align:start}td:last-child{text-align:end;font-weight:600}
+.note{margin-top:18px;font-size:13.5px;line-height:1.7;color:#d8d0bf;background:#ffffff0d;border-radius:12px;padding:12px}
+.note .en{font-size:12px;line-height:1.5;margin-top:6px}
+.host{direction:ltr;display:inline-block;color:#ffd34d;font-weight:700}
+.demo{margin:-30px -24px 22px;padding:10px;border-radius:22px 22px 0 0;background:repeating-linear-gradient(135deg,#d9a520,#d9a520 14px,#c4931a 14px,#c4931a 28px);color:#1d1a1b;font-weight:800;letter-spacing:1px}
+.demo small{display:block;font-weight:600;letter-spacing:0;font-size:12px;line-height:1.5}
+.try{display:block;margin-top:14px;color:#ffd34d;font-size:14px}
+.ig{display:inline-block;margin-top:18px;color:#f4efe2;text-decoration:none;border:1px solid #4a4030;border-radius:99px;padding:8px 18px;font-size:14px}
+</style></head>
+<body><main class="card ok">
+<div class="brand">ZEINO</div><div class="since">SINCE 1964</div>
+<style>
+.card{max-width:460px}
+h2{font-size:16px;margin:24px 0 10px;text-align:start;display:flex;gap:10px;align-items:center}
+h2 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#d9a520;color:#1d1a1b;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{padding:14px 8px;border-radius:14px;border:1px solid #4a4030;background:#ffffff0a;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px}
+.pick b{font-size:15px}.pick small{font-size:12px;color:#bfae84}
+.pick.on{border-color:#d9a520;background:#d9a5201f;box-shadow:0 0 0 2px #d9a52055}
+.ico-bar{width:26px;height:42px;border-radius:4px;background:linear-gradient(135deg,#f7dc7a,#d9a520 45%,#b8860b)}
+.ico-coin{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f7dc7a,#d9a520 55%,#a8780f);box-shadow:inset 0 0 0 3px #b8860b}
+.guide{display:none}.guide.on{display:block}
+.mock{display:flex;justify-content:center;margin:6px 0 10px}
+.bar{width:132px;height:224px;border-radius:12px;padding:14px 8px;direction:ltr;
+ background:linear-gradient(135deg,#f7dc7a,#d9a520 40%,#b8860b 70%,#f0cf6a);color:#5a4208;box-shadow:0 10px 30px #0009,inset 0 0 0 2px #fff4;
+ display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-family:Arial,sans-serif}
+.bar .z{font-weight:900;letter-spacing:4px;font-size:18px}.bar .w{font-size:12px;line-height:1.5;font-weight:700}
+.sn{font-family:"Courier New",monospace;font-size:11px;font-weight:700}
+.cd{font-family:"Courier New",monospace;font-size:15px;font-weight:900;letter-spacing:2px;border-radius:6px;padding:3px 6px;
+ outline:3px solid #ff5a36;outline-offset:3px;animation:hl 1.4s ease-in-out infinite}
+@keyframes hl{50%{outline-color:#ff5a3633}}
+.lcard{width:190px;height:190px;border-radius:14px;background:#f4efe2;color:#231f20;direction:ltr;padding:16px;box-shadow:0 10px 30px #0009;
+ display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-family:Arial,sans-serif}
+.lcard .z{font-weight:900;letter-spacing:4px;font-size:16px}
+.qr{width:62px;height:62px;background:conic-gradient(#231f20 25%,#f4efe2 0 50%,#231f20 0 75%,#f4efe2 0) 0 0/12px 12px;border:4px solid #231f20}
+.lcard .cd{color:#231f20}
+.tip{font-size:14px;line-height:1.7;text-align:start;color:#d8d0bf}.tip b{color:#ffd34d}
+.tip .en{font-size:12.5px;line-height:1.5;margin-top:4px;text-align:start}
+form{margin-top:6px}.row{display:flex;gap:8px}
+#code{flex:1;min-width:0;padding:12px;font:700 20px "Courier New",monospace;letter-spacing:3px;text-transform:uppercase;text-align:center;direction:ltr;
+ background:#0f0d0e;color:#ffd34d;border:1px dashed #d9a520;border-radius:12px}
+#code:focus{outline:none;border-style:solid}
+#go{padding:12px 18px;border:0;border-radius:12px;background:#d9a520;color:#1d1a1b;font:800 16px inherit;cursor:pointer}
+#msg{min-height:20px;margin-top:8px;font-size:13.5px;color:#ff8f8f;text-align:start}
+#step3{display:none}#step3.on{display:block}
+</style>
+<h1 style="margin-top:20px">تحقّق من قطعتك</h1><div class="en">Verify your ZEINO piece</div>
+
+<h2><i>1</i><span>ما نوع القطعة؟ · <bdi dir="ltr">What is it?</bdi></span></h2>
+<div class="picks">
+ <button type="button" class="pick" data-g="bar"><span class="ico-bar"></span><b>سبيكة ذهب</b><small dir="ltr">Gold bar · 10 g · 20 g</small></button>
+ <button type="button" class="pick" data-g="lira"><span class="ico-coin"></span><b>ليرة ذهب</b><small dir="ltr">Gold lira</small></button>
+</div>
+
+<div id="step2">
+<div class="guide" id="g-bar">
+ <h2><i>2</i><span>اقلب السبيكة وابحث عن الرمز · <bdi dir="ltr">Find the code</bdi></span></h2>
+ <div class="mock"><div class="bar"><div class="z">ZEINO</div><div class="w">20 g<br>FINE GOLD<br>995</div><div class="sn">No. ZB20-00001</div><div class="cd">XXXX XXXX</div></div></div>
+ <div class="tip">الرمز محفور على <b>ظهر السبيكة</b> تحت الرقم التسلسلي: <b>8 أحرف وأرقام</b> إنجليزية.
+ <div class="en">The code is engraved on the back of the bar, under the serial number: 8 letters and digits.</div></div>
+</div>
+<div class="guide" id="g-lira">
+ <h2><i>2</i><span>اقلب بطاقة الليرة وابحث عن الرمز · <bdi dir="ltr">Find the code</bdi></span></h2>
+ <div class="mock"><div class="lcard"><div class="z">ZEINO</div><div class="qr"></div><div class="sn">No. ZL8-00001</div><div class="cd">XXXX XXXX</div></div></div>
+ <div class="tip">الرمز مطبوع على <b>ظهر البطاقة</b> تحت رمز QR: <b>8 أحرف وأرقام</b> إنجليزية. ويمكنك بدلاً من ذلك أن تمسح رمز QR بكاميرا الهاتف.
+ <div class="en">The code is printed on the back of the card, under the QR. Or simply scan the QR with your phone camera.</div></div>
+</div>
+</div>
+
+<div id="step3">
+<h2><i>3</i><span>اكتب الرمز · <bdi dir="ltr">Type the code</bdi></span></h2>
+<form id="f" autocomplete="off"><div class="row"><input id="code" maxlength="14" placeholder="XXXX XXXX" spellcheck="false" autocapitalize="characters" aria-label="code"><button id="go">تحقّق</button></div>
+<div id="msg"></div></form>
+<div class="note">ستفتح صفحة القطعة. يجب أن يطابق الرقمُ التسلسلي فيها الرقمَ المحفور على قطعتك. إذا ظهر «غير موثّق» فلا تشترِ القطعة وتواصل معنا.
+<div class="en">Its page opens. The serial shown must match the one on your piece. If it says NOT VERIFIED, do not buy it and contact us.</div></div>
+</div>
+<script>
+var A="ABCDEFGHJKMNPQRSTVWXYZ23456789",i=document.getElementById("code"),m=document.getElementById("msg");
+document.querySelectorAll(".pick").forEach(function(b){b.addEventListener("click",function(){
+ document.querySelectorAll(".pick").forEach(function(x){x.classList.toggle("on",x===b);});
+ document.querySelectorAll(".guide").forEach(function(g){g.classList.toggle("on",g.id==="g-"+b.dataset.g);});
+ document.getElementById("step3").classList.add("on");
+ document.getElementById("step2").scrollIntoView({behavior:"smooth",block:"start"});});});
+document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();
+ var c=i.value.toUpperCase().replace(/[\s\-_.]/g,"");
+ for(var k=0;k<c.length;k++){if(A.indexOf(c[k])<0){
+  m.textContent=/[0O1IL]/.test(c[k])?"الرمز لا يحتوي O ولا 0 ولا I ولا 1 ولا L. أعد قراءة الرمز · Codes never use O, 0, I, 1 or L":"حرف غير مسموح: "+c[k]+" · Not allowed: "+c[k];
+  i.focus();return;}}
+ if(c.length!==8){m.textContent="الرمز 8 خانات بالضبط، وأنت كتبت "+c.length+" · The code has exactly 8 characters";i.focus();return;}
+ m.textContent="";location.href="../c/"+c+"/";});
+</script>
+<a class="ig" href="https://www.instagram.com/zeino_jewelry">Instagram · zeino_jewelry</a>
+</main></body></html>
