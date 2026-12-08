@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>ZEINO code test (demo)</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:#1d1a1b;
+ color:#f4efe2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:100%;max-width:420px;background:linear-gradient(160deg,#2a2627,#191617);border:1px solid #4a4030;
+ border-radius:22px;padding:30px 24px 22px;text-align:center;box-shadow:0 20px 60px #0008}
+.brand{font-family:"Arial Black",Arial,sans-serif;font-weight:900;font-size:40px;letter-spacing:8px;
+ background:linear-gradient(180deg,#ffe27a,#d9a520 55%,#a8780f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.since{color:#bfae84;font-size:13px;letter-spacing:3px;margin-top:2px}
+.badge{margin:26px auto 8px;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:46px}
+.ok .badge{background:#1f7a3f;box-shadow:0 0 0 6px #1f7a3f33}
+.bad .badge{background:#a32020;box-shadow:0 0 0 6px #a3202033}
+h1{font-size:23px;margin-top:10px}.en{color:#b9b2a3;font-size:14px;margin-top:3px;direction:ltr}
+.num{margin:22px 0 6px;background:#0f0d0e;border:1px dashed #d9a520;border-radius:14px;padding:14px}
+.num small{display:block;color:#bfae84;font-size:12px;letter-spacing:1px}
+.num b{display:block;font-family:"Courier New",monospace;font-size:30px;letter-spacing:3px;color:#ffd34d;margin-top:4px;direction:ltr}
+table{width:100%;margin-top:14px;border-collapse:collapse;font-size:15px}
+td{padding:9px 4px;border-bottom:1px solid #3a3330}td:first-child{color:#bfae84;text-align:start}td:last-child{text-align:end;font-weight:600}
+.note{margin-top:18px;font-size:13.5px;line-height:1.7;color:#d8d0bf;background:#ffffff0d;border-radius:12px;padding:12px}
+.note .en{font-size:12px;line-height:1.5;margin-top:6px}
+.host{direction:ltr;display:inline-block;color:#ffd34d;font-weight:700}
+.demo{margin:-30px -24px 22px;padding:10px;border-radius:22px 22px 0 0;background:repeating-linear-gradient(135deg,#d9a520,#d9a520 14px,#c4931a 14px,#c4931a 28px);color:#1d1a1b;font-weight:800;letter-spacing:1px}
+.demo small{display:block;font-weight:600;letter-spacing:0;font-size:12px;line-height:1.5}
+.try{display:block;margin-top:14px;color:#ffd34d;font-size:14px}
+.ig{display:inline-block;margin-top:18px;color:#f4efe2;text-decoration:none;border:1px solid #4a4030;border-radius:99px;padding:8px 18px;font-size:14px}
+</style></head>
+<body><main class="card ok"><div class="demo">نموذج تجريبي · DEMO<small>صفحة للعرض فقط، ليست قطعة حقيقية</small><small dir="ltr">Sample page, not a real piece</small></div>
+<div class="brand">ZEINO</div><div class="since">SINCE 1964</div>
+<style>
+.bar{margin:22px auto 6px;width:150px;height:258px;border-radius:12px;padding:18px 10px;
+ background:linear-gradient(135deg,#f7dc7a,#d9a520 40%,#b8860b 70%,#f0cf6a);color:#5a4208;box-shadow:0 10px 30px #0009,inset 0 0 0 2px #fff4;
+ display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-family:Arial,sans-serif}
+.bar .z{font-weight:900;letter-spacing:4px;font-size:20px}.bar .w{font-size:13px;line-height:1.5;font-weight:700}
+.bar .sn{font-family:"Courier New",monospace;font-size:12px;font-weight:700}
+.bar .cd{font-family:"Courier New",monospace;font-size:17px;font-weight:900;letter-spacing:2px;border:1.5px solid #5a420899;border-radius:6px;padding:4px 6px}
+.cap{font-size:12px;color:#bfae84;margin-bottom:14px}
+form{margin-top:16px}label{display:block;font-size:14px;margin-bottom:8px}
+.row{display:flex;gap:8px}
+#code{flex:1;min-width:0;padding:12px;font:700 20px "Courier New",monospace;letter-spacing:3px;text-transform:uppercase;text-align:center;direction:ltr;
+ background:#0f0d0e;color:#ffd34d;border:1px dashed #d9a520;border-radius:12px}
+#code:focus{outline:none;border-style:solid}
+button{padding:12px 18px;border:0;border-radius:12px;background:#d9a520;color:#1d1a1b;font:800 16px inherit;cursor:pointer}
+#msg{min-height:20px;margin-top:8px;font-size:13.5px;color:#ff8f8f}
+h2{font-size:16px;margin-top:22px;text-align:start}
+.chips{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.chip{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#ffffff0d;
+ border:1px solid #3a3330;color:inherit;text-decoration:none;cursor:pointer;text-align:start;font:inherit;width:100%}
+.chip code{font-family:"Courier New",monospace;font-size:16px;font-weight:700;letter-spacing:1px;direction:ltr;color:#ffd34d}
+.chip span{font-size:12.5px;color:#d8d0bf}
+.good .chip{border-color:#1f7a3f}.bad2 .chip{border-color:#a32020}
+</style>
+<h1 style="margin-top:20px">جرّب التحقّق بالرمز المحفور</h1><div class="en">Test: verify with the code engraved on the piece</div>
+<div class="bar"><div class="z">ZEINO</div><div class="w">20 g<br>FINE GOLD<br>995</div><div class="sn">No. ZB20-00000</div><div class="cd">DEMOGOLD</div></div>
+<div class="cap">ظهر السبيكة: الرقم التسلسلي ورمزٌ عشوائيّ من 8 أحرف محفوران بالليزر<br><bdi dir="ltr">Bar back: serial + random 8-character code, laser-engraved</bdi></div>
+<form id="f" autocomplete="off"><label for="code">اكتب الرمز المحفور على القطعة · <bdi dir="ltr">Type the code</bdi></label>
+<div class="row"><input id="code" maxlength="14" placeholder="XXXX XXXX" spellcheck="false" autocapitalize="characters"><button>تحقّق</button></div>
+<div id="msg"></div></form>
+<h2>✓ رموز صحيحة · <bdi dir="ltr">Good codes</bdi></h2><div class="chips good"><button type="button" class="chip" data-c="DEMOGOLD"><code>DEMOGOLD</code><span>سبيكة 20 غ · رقمها ZB20-00000<br><bdi dir="ltr">20 g bar</bdi></span></button><button type="button" class="chip" data-c="DEMOLIRA"><code>DEMOLIRA</code><span>ليرة ذهب · رقمها ZL8-00000<br><bdi dir="ltr">Gold lira</bdi></span></button><button type="button" class="chip" data-c="demo gold"><code>demo gold</code><span>الرمز نفسه بأحرف صغيرة ومسافة، ويُقبَل<br><bdi dir="ltr">Same code, lower case + space: accepted</bdi></span></button></div>
+<h2>✕ رموز خاطئة · <bdi dir="ltr">Bad codes</bdi></h2><div class="chips bad2"><button type="button" class="chip" data-c="DEMO2FAK"><code>DEMO2FAK</code><span>رمز غير مسجّل لدى زينو: مزوّر<br><bdi dir="ltr">Not in the register: fake</bdi></span></button><button type="button" class="chip" data-c="DEM0GOLD"><code>DEM0GOLD</code><span>صفر مكان حرف O: خطأ في الكتابة أو تزوير<br><bdi dir="ltr">Zero instead of O: typo or fake</bdi></span></button><button type="button" class="chip" data-c="DEMOVOID"><code>DEMOVOID</code><span>بطاقة ملغاة (مسروقة أو تالفة)<br><bdi dir="ltr">Cancelled code</bdi></span></button><button type="button" class="chip" data-c="DEMO12"><code>DEMO12</code><span>أقلّ من 8 أحرف: يُرفض قبل البحث<br><bdi dir="ltr">Too short: rejected</bdi></span></button></div>
+<div class="note">اضغط أيّ رمز ليُكتب في الخانة، ثمّ اضغط «تحقّق». الصفحة الناتجة هي نفسها التي يراها الزبون.
+<div class="en">Tap a code to fill the box, then Verify. The result is exactly what a buyer would see.</div></div>
+<script>
+var i=document.getElementById("code"),m=document.getElementById("msg");
+document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();
+ var c=i.value.toUpperCase().replace(/[^A-Z0-9]/g,"");
+ if(c.length!==8){m.textContent="الرمز 8 أحرف بالضبط · The code is exactly 8 characters";i.focus();return;}
+ m.textContent="";location.href="../c/"+c+"/";});
+document.querySelectorAll(".chip").forEach(function(b){b.addEventListener("click",function(){i.value=b.dataset.c;m.textContent="";i.focus();});});
+</script>
+<a class="ig" href="https://www.instagram.com/zeino_jewelry">Instagram · zeino_jewelry</a>
+</main></body></html>
