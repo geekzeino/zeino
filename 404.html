@@ -69,6 +69,14 @@ footer p{margin-top:4px}
 .cd{font-family:"Courier New",monospace;font-size:15px;font-weight:900;letter-spacing:2px;padding:3px 6px;outline:3px solid #e3261b;outline-offset:3px;border-radius:4px}
 .lcard{width:196px;height:196px;background:#f4efe2;color:#231f20;padding:16px;box-shadow:0 18px 40px #000a;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-family:Arial,sans-serif}
 .lcard .z{font-weight:900;letter-spacing:4px;font-size:16px}
+.bar.real .w{font-size:11px;letter-spacing:1px;line-height:1.45}
+.bar .foot{align-self:stretch;display:flex;align-items:center;gap:6px;padding-inline:4px}
+.hm{flex:none;width:9px;height:11px;border:1.5px solid #5a4208aa;border-radius:2px}
+.bar.real .arrow{right:calc(100% + 26px);width:62px;height:42px;margin-top:-21px}
+.bar.real .cd{font-size:12px;letter-spacing:1px;padding:2px 4px}
+.res .bar.real.big .w{font-size:14px}.res .bar.real.big .cd{font-size:15px}
+.coin{width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f9e08a,#d9a520 50%,#a8780f 85%);box-shadow:inset 0 0 0 4px #b8860b,inset 0 0 0 7px #e8c35a,0 6px 14px #0005}
+.res .lcard.big .coin{width:110px;height:110px}
 .qr{width:62px;height:62px;background:conic-gradient(#231f20 25%,#f4efe2 0 50%,#231f20 0 75%,#f4efe2 0) 0 0/12px 12px;border:4px solid #231f20}
 .cd{position:relative}
 .arrow{position:absolute;right:calc(100% + 12px);top:50%;width:78px;height:52px;margin-top:-26px;pointer-events:none;animation:nudge 1.1s ease-in-out infinite;filter:drop-shadow(0 4px 8px #0008)}
@@ -137,15 +145,15 @@ footer p{margin-top:4px}
 <div class="seal"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></div>
 <div class="eyebrow">نتيجة التحقّق</div>
 <h1>غير موثّق</h1><div class="sub">NOT VERIFIED</div>
-<p class="lead">هذا الرمز غير مسجّل لدى زينو.</p>
-<div class="typed" id="typed" hidden>الرمز: <b id="tc"></b></div>
+<p class="lead">هذا الرقم غير مسجّل لدى زينو.</p>
+<div class="typed" id="typed" hidden>الرقم: <b id="tc"></b></div>
 </div></section>
 <script>(function(){var q=location.pathname.split("/"),k=q.indexOf("c");if(k<0||!q[k+1])return;var c=decodeURIComponent(q[k+1]).toUpperCase().slice(0,12);
-document.getElementById("tc").textContent=c.length===8?c.slice(0,4)+" "+c.slice(4):c;document.getElementById("typed").hidden=false;})();</script>
+document.getElementById("tc").textContent=c;document.getElementById("typed").hidden=false;})();</script>
 <section class="body"><div class="wrap">
 <div class="callout bad"><b>قد تكون هذه القطعة مزوّرة، فلا تشترِها قبل أن تتأكّد من زينو.</b><br>
-إذا كتبت الرمز بيدك، فقارنه بالرمز المحفور على القطعة حرفاً حرفاً، ثمّ أعد المحاولة.
-<div class="en">This code is not in ZEINO's register: the piece may be fake. Do not buy it before checking with ZEINO. If you typed the code, compare it with the piece character by character and try again.</div></div>
+قارن ما كتبته بالرقم الموجود على القطعة حرفاً حرفاً، ثمّ أعد المحاولة.
+<div class="en">This number is not in ZEINO's register: the piece may be fake. Do not buy it before checking with ZEINO. Compare what you typed with the piece, character by character, and try again.</div></div>
 <div class="actions"><a class="btn solid" href="/verify/">أعد المحاولة</a><a class="btn gold call" href="tel:+963933693339"><span>اتصل بزينو</span><span class="ltr nw">0933 69 333 9</span></a><a class="btn" href="/">الصفحة الرئيسية</a></div>
 </div></section>
 </main>

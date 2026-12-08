@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#14110d"><link rel="icon" href="/assets/favicon.png">
 <link rel="preload" href="/assets/fonts/plex-arabic-300.woff2" as="font" type="font/woff2" crossorigin>
-<title>ZEINO · تحقّق من سبيكتك · Verify</title><style>
+<title>ZEINO · تحقّق من قطعتك · Verify</title><style>
 @font-face{font-family:Plex;src:url(/assets/fonts/plex-arabic-300.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:Plex;src:url(/assets/fonts/plex-arabic-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Plex;src:url(/assets/fonts/plex-arabic-500.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -69,6 +69,14 @@ footer p{margin-top:4px}
 .cd{font-family:"Courier New",monospace;font-size:15px;font-weight:900;letter-spacing:2px;padding:3px 6px;outline:3px solid #e3261b;outline-offset:3px;border-radius:4px}
 .lcard{width:196px;height:196px;background:#f4efe2;color:#231f20;padding:16px;box-shadow:0 18px 40px #000a;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-family:Arial,sans-serif}
 .lcard .z{font-weight:900;letter-spacing:4px;font-size:16px}
+.bar.real .w{font-size:11px;letter-spacing:1px;line-height:1.45}
+.bar .foot{align-self:stretch;display:flex;align-items:center;gap:6px;padding-inline:4px}
+.hm{flex:none;width:9px;height:11px;border:1.5px solid #5a4208aa;border-radius:2px}
+.bar.real .arrow{right:calc(100% + 26px);width:62px;height:42px;margin-top:-21px}
+.bar.real .cd{font-size:12px;letter-spacing:1px;padding:2px 4px}
+.res .bar.real.big .w{font-size:14px}.res .bar.real.big .cd{font-size:15px}
+.coin{width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f9e08a,#d9a520 50%,#a8780f 85%);box-shadow:inset 0 0 0 4px #b8860b,inset 0 0 0 7px #e8c35a,0 6px 14px #0005}
+.res .lcard.big .coin{width:110px;height:110px}
 .qr{width:62px;height:62px;background:conic-gradient(#231f20 25%,#f4efe2 0 50%,#231f20 0 75%,#f4efe2 0) 0 0/12px 12px;border:4px solid #231f20}
 .cd{position:relative}
 .arrow{position:absolute;right:calc(100% + 12px);top:50%;width:78px;height:52px;margin-top:-26px;pointer-events:none;animation:nudge 1.1s ease-in-out infinite;filter:drop-shadow(0 4px 8px #0008)}
@@ -135,40 +143,54 @@ footer p{margin-top:4px}
 <main>
 <section class="hero"><div class="wrap">
 <div class="eyebrow">التحقّق من الأصالة</div>
-<h1>تحقّق من سبيكتك</h1><div class="sub">Verify your ZEINO bar</div>
-<p class="lead">اكتب الرقم المحفور على السبيكة، وخلال ثوانٍ تعرف إن كانت من زينو.</p>
+<h1>تحقّق من قطعتك</h1><div class="sub">Verify your ZEINO piece</div>
+<p class="lead">اكتب الرقم الموجود على قطعتك، وخلال ثوانٍ تعرف إن كانت من زينو.</p>
 </div></section>
 <section class="body"><div class="wrap">
 
-<div class="step"><h2><i>1</i><span>ابحث عن الرقم على السبيكة<small>Find the number on the bar</small></span></h2>
-<div class="stage"><div class="mock"><div class="bar"><div class="z">ZEINO</div><div class="w">FINE GOLD<br>995</div><div class="sn">&nbsp;</div><div class="cd"><svg class="arrow" viewBox="0 0 96 64" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><path d="M4 22h52V6l36 26-36 26V42H4z" fill="#e3261b" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>MZ0076A</div></div></div></div>
-<p class="tip">الرقم محفور على السبيكة نفسها، وهو <b>حروف وأرقام إنجليزية</b> مثل <b class="ltr">MZ0076A</b>.</p>
-<div class="en">The number is stamped on the bar itself: letters and digits, like MZ0076A.</div></div>
+<div class="step"><h2><i>1</i><span>ما نوع القطعة؟<small>What is it?</small></span></h2>
+<div class="picks">
+ <button type="button" class="pick" data-g="bar"><span class="ico-bar"></span><b>سبيكة ذهب</b><small>Gold bar · 1 oz …</small></button>
+ <button type="button" class="pick" data-g="lira"><span class="ico-coin"></span><b>ليرة ذهب</b><small>Gold lira</small></button>
+</div></div>
 
-<div class="step"><h2><i>2</i><span>اكتب الرقم<small>Type the number</small></span></h2>
+<div class="step guide" id="g-bar"><h2><i>2</i><span>اقلب السبيكة وابحث عن الرقم<small>Turn the bar over, find the number</small></span></h2>
+<div class="stage"><div class="mock"><div class="bar real"><div class="z">ZEINO</div><div class="w">ONE<br>TROY OUNCE<br>FINE GOLD<br>995</div><div class="foot"><span class="hm"></span><div class="cd"><svg class="arrow" viewBox="0 0 96 64" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><path d="M4 22h52V6l36 26-36 26V42H4z" fill="#e3261b" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>MZ0076A</div></div></div></div></div>
+<p class="tip">الرقم محفور على <b>ظهر السبيكة</b> في الأسفل، بجانب الختم الصغير، مثل <b class="ltr">MZ0076A</b>.</p>
+<div class="en">Stamped on the back of the bar, at the bottom next to the small hallmark, like MZ0076A.</div></div>
+
+<div class="step guide" id="g-lira"><h2><i>2</i><span>ابحث عن رقم الليرة<small>Find the lira's number</small></span></h2>
+<div class="stage"><div class="mock"><div class="lcard"><div class="z">ZEINO</div><div class="coin"></div><div class="cd"><svg class="arrow" viewBox="0 0 96 64" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><path d="M4 22h52V6l36 26-36 26V42H4z" fill="#e3261b" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>NO. ••••••</div></div></div></div>
+<p class="tip">لكلّ ليرة من زينو <b>رقم تسلسلي</b> على بطاقتها.</p>
+<div class="en">Every ZEINO lira has a serial number on its card.</div></div>
+
+<div class="step" id="step3"><h2><i>3</i><span>اكتب الرقم<small>Type the number</small></span></h2>
 <form id="f" autocomplete="off" novalidate>
 <input id="code" maxlength="14" placeholder="MZ0076A" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off" enterkeyhint="go" aria-label="number">
-<div class="meta"><span>اكتبه كما هو محفور تماماً</span><span id="cnt"></span></div>
+<div class="meta"><span>اكتبه كما هو تماماً، حروفاً وأرقاماً إنجليزية</span><span id="cnt"></span></div>
 <button class="btn gold" id="go">تحقّق</button>
 <div class="ex"><span>مثال:</span><button type="button" data-c="MZ0076A"><i>✓</i>رقم صحيح</button><button type="button" data-c="ZZ0000Z"><i>✕</i>رقم مزوّر</button></div>
 <div id="msg" role="alert"></div></form>
-<div class="callout">ستفتح صفحة السبيكة إن كانت من زينو. وإن ظهر «غير موثّق» فلا تشترِها قبل أن تتأكّد من زينو.
-<div class="en">The bar's page opens if it is a ZEINO bar. If it says NOT VERIFIED, do not buy it before checking with ZEINO.</div></div>
-<div class="callout" style="margin-top:14px">ليرات زينو تأتي في بطاقة زينو. للتأكّد من ليرة، <a href="tel:+963933693339" style="text-decoration:underline">اتصل بزينو</a>.
-<div class="en">ZEINO liras come in a ZEINO card. To check a lira, call ZEINO.</div></div>
+<div class="callout">ستفتح صفحة القطعة إن كانت من زينو. وإن ظهر «غير موثّق» فلا تشترِها قبل أن تتأكّد من زينو.
+<div class="en">The piece's page opens if it is from ZEINO. If it says NOT VERIFIED, do not buy it before checking with ZEINO.</div></div>
 </div>
 
 </div></section>
 <script>
 var i=document.getElementById("code"),m=document.getElementById("msg"),go=document.getElementById("go");
+document.querySelectorAll(".pick").forEach(function(b){b.addEventListener("click",function(){
+ document.querySelectorAll(".pick").forEach(function(x){x.classList.toggle("on",x===b);});
+ document.querySelectorAll(".guide").forEach(function(g){g.classList.toggle("on",g.id==="g-"+b.dataset.g);});
+ document.getElementById("step3").classList.add("on");
+ document.getElementById("g-"+b.dataset.g).scrollIntoView({behavior:"smooth",block:"start"});});});
 function clean(v){return v.toUpperCase().replace(/[^A-Z0-9]/g,"");}
 i.addEventListener("input",function(){var c=clean(i.value);if(i.value!==c)i.value=c;m.textContent="";go.classList.toggle("ready",c.length>=4);});
 document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();
  var c=clean(i.value);
- if(c.length<4){m.textContent="اكتب الرقم كاملاً كما هو محفور على السبيكة.";i.focus();return;}
+ if(c.length<4){m.textContent="اكتب الرقم كاملاً كما هو على القطعة.";i.focus();return;}
  m.textContent="";go.disabled=true;go.textContent="جارٍ التحقّق…";location.href="/c/"+c+"/";});
 document.querySelectorAll(".ex button").forEach(function(b){b.addEventListener("click",function(){
- i.value=b.dataset.c;i.dispatchEvent(new Event("input"));i.focus();});});
+ document.getElementById("step3").classList.add("on");i.value=b.dataset.c;i.dispatchEvent(new Event("input"));i.focus();});});
 window.addEventListener("pageshow",function(){go.disabled=false;go.textContent="تحقّق";});
 </script>
 </main>
