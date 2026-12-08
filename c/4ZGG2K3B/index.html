@@ -79,7 +79,23 @@ footer p{margin-top:4px}
 #code:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px #b8913a44}
 #go{width:100%;margin-top:12px}
 #msg{min-height:22px;margin-top:10px;font-size:14.5px;color:var(--bad)}
-@media (prefers-reduced-motion:reduce){.arrow{animation:none}}
+.seal{animation:pop .5s cubic-bezier(.2,1.5,.4,1) both}
+.hero.ok .seal path{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .45s .4s ease-out forwards}
+@keyframes pop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.when{margin-top:14px;font-size:13.5px;color:#bfb39a}
+.typed{margin-top:16px;display:inline-block;border:1px solid #ffffff33;padding:8px 14px;font-size:14px;color:#e8dcc4}
+.typed b{font-family:"Courier New",monospace;font-size:20px;letter-spacing:2px;color:#fff;direction:ltr;display:inline-block;margin-inline-start:6px}
+.meta{display:flex;justify-content:space-between;margin-top:8px;font-size:13.5px;color:var(--mute)}
+#cnt{direction:ltr;font-family:"Courier New",monospace}
+#cnt.full{color:var(--ok);font-weight:700}
+#go.ready{box-shadow:0 0 0 3px #b8913a55}
+#go[disabled]{opacity:.7}
+.cam{margin-top:14px;font-size:14px;color:var(--mute)}
+.ex{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.ex button{flex:1;min-height:44px;border:1px dashed var(--line);background:#fff;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.ex button i{font-style:normal;margin-inline-end:6px;font-family:Arial,sans-serif;font-weight:700}.ex button:first-of-type i{color:var(--ok)}.ex button:last-of-type i{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){.arrow,.seal,.hero.ok .seal path{animation:none}.hero.ok .seal path{stroke-dashoffset:0}}
 @media (min-width:760px){
  h1{font-size:46px}.hero{padding:76px 0 84px}.body{padding:60px 0 90px}
  .actions{flex-direction:row}.actions .btn{flex:1}
@@ -96,17 +112,21 @@ footer p{margin-top:4px}
 <div class="eyebrow">نتيجة التحقّق</div>
 <h1>قطعة أصلية موثّقة من زينو</h1><div class="sub">Verified authentic ZEINO piece</div>
 <div class="serial"><small>الرقم التسلسلي · <span class="ltr">Serial No.</span></small><b>ZB20-00001</b></div>
+<div class="when" id="when"></div>
 </div></section>
+<script>(function(){var d=new Date(),z=function(n){return(n<10?"0":"")+n};
+document.getElementById("when").textContent="تحقّقتَ الآن · "+z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+" · "+z(d.getHours())+":"+z(d.getMinutes());})();</script>
 <section class="body"><div class="wrap">
 <div class="rows">
 <div><span>المنتج</span><b>سبيكة ذهب<small class="ltr" style="display:block;color:var(--mute);font-weight:400;font-size:13px">Gold Bar</small></b></div>
 <div><span>الوزن</span><b class="ltr">20 g</b></div>
 <div><span>العيار</span><b class="ltr">995 (24K)</b></div>
 <div><span>تاريخ الإصدار</span><b class="ltr">08/12/2026</b></div>
+<div><span>الرمز</span><b class="ltr" style="font-family:Courier New,monospace;letter-spacing:2px">4ZGG 2K3B</b></div>
 </div>
-<div class="callout"><b>طابِق الرقم:</b> يجب أن يكون الرقم التسلسلي أعلاه هو نفسه المحفور على قطعتك، وأن يكون عنوان الصفحة
+<div class="callout"><b>طابِق:</b> يجب أن يكون الرقم التسلسلي والرمز أعلاه هما نفسيهما الموجودين على قطعتك، وأن يكون عنوان الصفحة
 <b class="ltr">zeinogold.com</b>. إذا اختلف أيٌّ منهما فالقطعة ليست أصلية.
-<div class="en">The serial above must match the one on your piece, and the address must be zeinogold.com. If not, the piece is not genuine.</div></div>
+<div class="en">The serial and code above must match your piece, and the address must be zeinogold.com. If not, the piece is not genuine.</div></div>
 <div class="actions"><a class="btn solid" href="/verify/">تحقّق من قطعة أخرى</a><a class="btn" href="/">زينو للذهب والمجوهرات</a></div>
 </div></section>
 </main>

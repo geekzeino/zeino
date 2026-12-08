@@ -79,7 +79,23 @@ footer p{margin-top:4px}
 #code:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px #b8913a44}
 #go{width:100%;margin-top:12px}
 #msg{min-height:22px;margin-top:10px;font-size:14.5px;color:var(--bad)}
-@media (prefers-reduced-motion:reduce){.arrow{animation:none}}
+.seal{animation:pop .5s cubic-bezier(.2,1.5,.4,1) both}
+.hero.ok .seal path{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .45s .4s ease-out forwards}
+@keyframes pop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.when{margin-top:14px;font-size:13.5px;color:#bfb39a}
+.typed{margin-top:16px;display:inline-block;border:1px solid #ffffff33;padding:8px 14px;font-size:14px;color:#e8dcc4}
+.typed b{font-family:"Courier New",monospace;font-size:20px;letter-spacing:2px;color:#fff;direction:ltr;display:inline-block;margin-inline-start:6px}
+.meta{display:flex;justify-content:space-between;margin-top:8px;font-size:13.5px;color:var(--mute)}
+#cnt{direction:ltr;font-family:"Courier New",monospace}
+#cnt.full{color:var(--ok);font-weight:700}
+#go.ready{box-shadow:0 0 0 3px #b8913a55}
+#go[disabled]{opacity:.7}
+.cam{margin-top:14px;font-size:14px;color:var(--mute)}
+.ex{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.ex button{flex:1;min-height:44px;border:1px dashed var(--line);background:#fff;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.ex button i{font-style:normal;margin-inline-end:6px;font-family:Arial,sans-serif;font-weight:700}.ex button:first-of-type i{color:var(--ok)}.ex button:last-of-type i{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){.arrow,.seal,.hero.ok .seal path{animation:none}.hero.ok .seal path{stroke-dashoffset:0}}
 @media (min-width:760px){
  h1{font-size:46px}.hero{padding:76px 0 84px}.body{padding:60px 0 90px}
  .actions{flex-direction:row}.actions .btn{flex:1}
@@ -116,9 +132,12 @@ footer p{margin-top:4px}
 
 <div class="step" id="step3"><h2><i>3</i><span>اكتب الرمز<small>Type the code</small></span></h2>
 <form id="f" autocomplete="off" novalidate>
-<input id="code" maxlength="14" placeholder="XXXX XXXX" spellcheck="false" autocapitalize="characters" autocorrect="off" enterkeyhint="go" aria-label="code">
+<input id="code" maxlength="9" placeholder="XXXX XXXX" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off" enterkeyhint="go" aria-label="code">
+<div class="meta"><span>أحرف وأرقام إنجليزية فقط</span><span id="cnt">0/8</span></div>
 <button class="btn gold" id="go">تحقّق</button>
+<div class="ex"><span>مثال:</span><button type="button" data-c="HJGYNGQ6"><i>✓</i>رمز صحيح</button><button type="button" data-c="38V5K59M"><i>✕</i>رمز مزوّر</button></div>
 <div id="msg" role="alert"></div></form>
+<p class="cam">نصيحة: يمكنك نسخ الرمز بكاميرا الهاتف (Live Text في آيفون، أو Google Lens) ثمّ لصقه هنا.</p>
 <div class="callout">ستفتح صفحة القطعة. يجب أن يطابق الرقمُ التسلسلي فيها الرقمَ الموجود على قطعتك.
 <div class="en">The piece's page opens. Its serial must match the one on your piece.</div></div>
 </div>
@@ -131,13 +150,23 @@ document.querySelectorAll(".pick").forEach(function(b){b.addEventListener("click
  document.querySelectorAll(".guide").forEach(function(g){g.classList.toggle("on",g.id==="g-"+b.dataset.g);});
  document.getElementById("step3").classList.add("on");
  document.getElementById("g-"+b.dataset.g).scrollIntoView({behavior:"smooth",block:"start"});});});
+var cnt=document.getElementById("cnt"),go=document.getElementById("go");
+function clean(v){return v.toUpperCase().replace(/[^A-Z0-9]/g,"");}
+i.addEventListener("input",function(){var c=clean(i.value).slice(0,8);
+ i.value=c.length>4?c.slice(0,4)+" "+c.slice(4):c;
+ cnt.textContent=c.length+"/8";cnt.classList.toggle("full",c.length===8);go.classList.toggle("ready",c.length===8);
+ var bad="";for(var k=0;k<c.length;k++)if(A.indexOf(c[k])<0){bad=c[k];break;}
+ m.textContent=bad?(/[0O1IL]/.test(bad)?"الرمز لا يحتوي O ولا 0 ولا I ولا 1 ولا L. أعد قراءة هذا الحرف: "+bad:"حرف غير مسموح: "+bad):"";});
 document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();
- var c=i.value.toUpperCase().replace(/[ _.-]/g,"");
+ var c=clean(i.value);
  for(var k=0;k<c.length;k++){if(A.indexOf(c[k])<0){
   m.textContent=/[0O1IL]/.test(c[k])?"الرمز لا يحتوي O ولا 0 ولا I ولا 1 ولا L. أعد قراءة الرمز.":"حرف غير مسموح: "+c[k];
   i.focus();return;}}
  if(c.length!==8){m.textContent="الرمز 8 خانات بالضبط، وقد كتبت "+c.length+".";i.focus();return;}
- m.textContent="";location.href="/c/"+c+"/";});
+ m.textContent="";go.disabled=true;go.textContent="جارٍ التحقّق…";location.href="/c/"+c+"/";});
+document.querySelectorAll(".ex button").forEach(function(b){b.addEventListener("click",function(){
+ i.value=b.dataset.c;i.dispatchEvent(new Event("input"));i.focus();});});
+window.addEventListener("pageshow",function(){go.disabled=false;go.textContent="تحقّق";});
 </script>
 </main>
 <footer><a class="logo" href="/" aria-label="ZEINO"><svg viewBox="0 -1490 9031 1490" role="img" aria-label="ZEINO"><path d="M50 0V-312L607 -959Q646 -1004 685.5 -1048.5Q725 -1093 767 -1138H64V-1490H1280V-1178L730 -528Q693 -484 654.0 -440.0Q615 -396 575 -352H1286V0ZM2112.32 0V-1490H3266.32V-1138H2528.32V-914H3209.32V-574H2528.32V-352H3266.32V0ZM4518.64 -1490V0H4102.64V-1490ZM5374.960000000001 0V-1490H5798.960000000001L6161.960000000001 -905Q6187.960000000001 -863 6229.960000000001 -787.0Q6271.960000000001 -711 6315.960000000001 -631Q6312.960000000001 -721 6311.960000000001 -806.0Q6310.960000000001 -891 6310.960000000001 -944V-1490H6726.960000000001V0H6302.960000000001L5963.960000000001 -544Q5931.960000000001 -595 5885.460000000001 -676.5Q5838.960000000001 -758 5785.960000000001 -855Q5789.960000000001 -754 5790.460000000001 -671.5Q5790.960000000001 -589 5790.960000000001 -544V0ZM8267.28 24Q8064.280000000001 24 7899.780000000001 -65.0Q7735.280000000001 -154 7639.280000000001 -325.5Q7543.280000000001 -497 7543.280000000001 -744Q7543.280000000001 -993 7639.280000000001 -1165.0Q7735.280000000001 -1337 7899.780000000001 -1425.5Q8064.280000000001 -1514 8267.28 -1514Q8470.28 -1514 8634.28 -1425.5Q8798.28 -1337 8894.78 -1165.0Q8991.28 -993 8991.28 -744Q8991.28 -496 8894.78 -324.5Q8798.28 -153 8634.28 -64.5Q8470.28 24 8267.28 24ZM8267.28 -336Q8414.28 -336 8492.78 -443.5Q8571.28 -551 8571.28 -744Q8571.28 -938 8492.78 -1046.0Q8414.28 -1154 8267.28 -1154Q8121.280000000001 -1154 8042.280000000001 -1046.0Q7963.280000000001 -938 7963.280000000001 -744Q7963.280000000001 -551 8042.280000000001 -443.5Q8121.280000000001 -336 8267.28 -336Z"/></svg></a>
