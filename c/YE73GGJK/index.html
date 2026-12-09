@@ -200,6 +200,26 @@ h1.pname{font-weight:300;font-size:26px;margin:10px 0 0}
 .res-hero .res .lira.big.shine .face::after{animation:light-tap 1.4s cubic-bezier(.45,0,.25,1) forwards,sheen 9s 4s cubic-bezier(.45,0,.3,1) infinite}
 .res{animation:float 6.5s 2.6s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.res,.res .bar.big::after,.res-hero .res .lira .face::after{animation:none!important}}
+/* ---- thickness 2026-12-09: the pieces are solid when they rotate (no paper look) ---- */
+.res .big{overflow:visible;transform-style:preserve-3d}
+.res .big .th{position:absolute;inset:0;border-radius:inherit;pointer-events:none;transform:translateZ(calc(var(--z) * -1px))}
+.res .bar.big .th{background:linear-gradient(90deg,#7c560f,#c99b36 30%,#e0bb5e 50%,#b5872a 70%,#6f4c0c)}
+.res .lira.big .th{border-radius:50%;background:conic-gradient(#7d570f,#d0a443 25%,#86600f 50%,#c59a38 75%,#7d570f)}
+.res .bar.big .th[data-bk]{background:linear-gradient(162deg,#d9b456,#b5872a 40%,#e0bd62 60%,#9c721c)}
+.res .lira.big .th[data-bk]{background:conic-gradient(from 215deg,#c8992f,#d9b65e 14%,#b5872a 30%,#d0aa52 46%,#a87b21 62%,#cea74e 80%,#c8992f)}
+.res .bar.big::after{display:none}
+.res .lira.big::after{display:none}
+.res .bar.big .gl{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:3}
+.res .bar.big .gl::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:75%;
+ background:linear-gradient(100deg,#fff0 0%,#ffffff14 28%,#ffffff70 50%,#ffffff14 72%,#fff0 100%);transform:translateX(-120%);
+ animation:light 1.6s 1.45s cubic-bezier(.45,0,.25,1) forwards,sheen 9s 4s cubic-bezier(.45,0,.3,1) infinite}
+.res .bar.big.shine .gl::after{animation:light-tap 1.4s cubic-bezier(.45,0,.25,1) forwards,sheen 9s 4s cubic-bezier(.45,0,.3,1) infinite}
+/* fade lives on the wrapper: opacity on the piece itself would flatten its 3D */
+@keyframes bar-in{0%{transform:translateY(36px) rotateY(-34deg) rotateX(6deg) scale(.94)}100%{transform:none}}
+@keyframes coin-in{0%{transform:rotateY(-540deg) scale(.7)}100%{transform:none}}
+@keyframes res-in{from{opacity:0}to{opacity:1}}
+.res{animation:res-in .7s .2s ease-out both,float 6.5s 2.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.res,.res .bar.big .gl::after{animation:none!important}.res .bar.big .gl::after{display:none}}
 /* lira = coin model */
 .lira{position:relative;width:176px;height:176px;border-radius:50%;margin:0 auto;
  background:repeating-conic-gradient(#b8871a 0 3deg,#ecc85e 3deg 6deg);
@@ -248,7 +268,7 @@ h1.pname{font-weight:300;font-size:26px;margin:10px 0 0}
 <div class="seal sm"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <div class="eyebrow intro">نتيجة التحقّق</div>
 <h1>قطعة أصلية موثّقة من زينو</h1><div class="sub">Verified authentic ZEINO piece</div>
-<div class="res"><div class="lira big"><div class="face"></div><div class="txt"><div class="z">ZEINO</div><div class="k">21K</div><div class="cd">YE73 GGJK</div></div></div></div>
+<div class="res"><div class="lira big"><i class="th" style="--z:1"></i><i class="th" style="--z:2"></i><i class="th" style="--z:3"></i><i class="th" style="--z:4"></i><i class="th" style="--z:5"></i><i class="th" style="--z:6"></i><i class="th" style="--z:7"></i><i class="th" style="--z:8"></i><i class="th" style="--z:9"></i><i class="th" style="--z:10"></i><i class="th" style="--z:11"></i><i class="th" style="--z:12"></i><i class="th" style="--z:13"></i><i class="th" style="--z:14" data-bk></i><div class="face"></div><div class="txt"><div class="z">ZEINO</div><div class="k">21K</div><div class="cd">YE73 GGJK</div></div></div></div>
 <div class="when" id="when"></div>
 </div></section>
 <script>(function(){var d=new Date(),z=function(n){return(n<10?"0":"")+n};
