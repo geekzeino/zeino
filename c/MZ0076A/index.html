@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#14110d"><link rel="icon" href="/assets/favicon.png">
 <link rel="preload" href="/assets/fonts/plex-arabic-300.woff2" as="font" type="font/woff2" crossorigin>
-<title>ZEINO · MZ0076A</title><style>
+<title>ZEINO · موثّق MZ0076A</title><style>
 @font-face{font-family:Plex;src:url(/assets/fonts/plex-arabic-300.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:Plex;src:url(/assets/fonts/plex-arabic-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Plex;src:url(/assets/fonts/plex-arabic-500.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -137,6 +137,16 @@ footer p{margin-top:4px}
 .vpill .ltr{color:#9ee0b499}
 h1.pname{font-weight:300;font-size:26px;margin:10px 0 0}
 @keyframes fade{to{opacity:1}}
+/* v5: small check first, headline, piece, the number big in one box */
+.res-hero .seal.sm{width:44px;height:44px;margin-bottom:14px;box-shadow:0 0 0 6px #2f8a4f2e,0 0 40px #2f8a4f55}
+.res-hero h1{margin-bottom:2px}
+.res-hero .res{margin-top:26px}
+.codebox{display:inline-flex;flex-direction:column;align-items:center;gap:4px;margin:26px auto 0;padding:12px 26px 14px;
+ border:1.5px solid #c9a24a99;border-radius:14px;background:#ffffff08;opacity:0;animation:fade .6s 1.6s ease-out forwards}
+.codebox small{font-size:12.5px;color:var(--gold2);letter-spacing:.5px}
+.codebox b{font-family:"Courier New",monospace;font-weight:700;font-size:34px;letter-spacing:4px;color:#f3ead7;line-height:1.15}
+@media (max-width:360px){.codebox b{font-size:28px;letter-spacing:3px}}
+@media (prefers-reduced-motion:reduce){.codebox{animation:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.vpill{animation:none;opacity:1}}
 .when{margin-top:14px;font-size:13.5px;color:#bfb39a}
 .typed{margin-top:16px;display:inline-block;border:1px solid #ffffff33;padding:8px 14px;font-size:14px;color:#e8dcc4}
@@ -163,12 +173,23 @@ h1.pname{font-weight:300;font-size:26px;margin:10px 0 0}
 <a class="tl" href="/verify/">تحقّق من قطعة</a></div></header>
 <main>
 <section class="hero ok res-hero"><div class="wrap">
+<div class="seal sm"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="eyebrow">نتيجة التحقّق</div>
+<h1>قطعة أصلية موثّقة من زينو</h1><div class="sub">Verified authentic ZEINO piece</div>
 <div class="res"><div class="bar real big"><div class="z">ZEINO</div><div class="w">ONE<br>TROY OUNCE<br>FINE GOLD<br>995</div><div class="foot"><span class="hm"></span><div class="cd">MZ0076A</div></div></div></div>
-<div class="vpill"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>موثّقة من زينو</div>
-<h1 class="pname">سبيكة ذهب أونصة</h1>
+<div class="codebox"><small>الرقم · No.</small><b class="ltr">MZ0076A</b></div>
+<div class="when" id="when"></div>
 </div></section>
+<script>(function(){var d=new Date(),z=function(n){return(n<10?"0":"")+n};
+document.getElementById("when").textContent="تمّ التحقّق الآن · \u2066"+z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+"  "+z(d.getHours())+":"+z(d.getMinutes())+"\u2069";})();</script>
 <section class="body"><div class="wrap">
-<div class="rows"><div><span>الوزن</span><b class="ltr">31.10 g</b></div><div><span>العيار</span><b class="ltr">995</b></div></div>
+<div class="rows">
+
+<div><span>المنتج</span><b>سبيكة ذهب أونصة<small class="ltr" style="display:block;color:var(--mute);font-weight:400;font-size:13px">Gold Bar · 1 oz</small></b></div>
+<div><span>الوزن</span><b class="ltr">31.10 g</b></div><div><span>العيار</span><b class="ltr">995</b></div>
+<div><span>تاريخ التسجيل</span><b class="ltr">09/12/2026</b></div>
+<div><span>الجهة</span><b>زينو للمجوهرات<small class="ltr" style="display:block;color:var(--mute);font-weight:400;font-size:13px">zeinogold.com</small></b></div>
+</div>
 <div class="actions"><a class="btn solid" href="/verify/">تحقّق من قطعة أخرى</a><a class="btn" href="/">الصفحة الرئيسية</a></div>
 </div></section><script>document.querySelectorAll(".res .big").forEach(function(b){b.style.cursor="pointer";
 b.addEventListener("click",function(){b.classList.remove("shine");void b.offsetWidth;b.classList.add("shine");});});</script>
