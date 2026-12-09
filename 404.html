@@ -22,7 +22,7 @@ main{flex:1}a{color:inherit;text-decoration:none}
 .demo{background:repeating-linear-gradient(135deg,#e2c475,#e2c475 12px,#d4b25e 12px,#d4b25e 24px);color:var(--ink);text-align:center;font-size:13px;font-weight:500;padding:7px 12px}
 .hero{background:radial-gradient(ellipse 90% 80% at 50% 0%,#3b2e17 0%,#1b160f 55%,var(--ink) 90%);color:#f3ead7;text-align:center;padding:44px 0 50px}
 .hero.bad{background:radial-gradient(ellipse 90% 80% at 50% 0%,#4d1915 0%,#22100d 55%,var(--ink) 90%)}
-.seal{width:84px;height:84px;border-radius:50%;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:42px;color:#fff;line-height:1}
+.seal{width:64px;height:64px;border-radius:50%;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:42px;color:#fff;line-height:1}
 .hero.ok .seal{background:var(--ok);box-shadow:0 0 0 8px #2f8a4f2e,0 0 70px #2f8a4f66}
 .hero.bad .seal{background:var(--bad);box-shadow:0 0 0 8px #b3261e2e,0 0 70px #b3261e66}
 .eyebrow{font-size:14px;color:var(--gold2);font-weight:500}
@@ -102,21 +102,42 @@ footer p{margin-top:4px}
 .res .big::after{content:"";position:absolute;inset:0;pointer-events:none;transform:translateX(-130%);
  background:linear-gradient(105deg,transparent 30%,#ffe9a840 45%,#fff4cc99 50%,#ffe9a840 55%,transparent 70%);animation:sweep 1.1s .95s ease-in-out forwards}
 @keyframes sweep{to{transform:translateX(130%)}}
-/* premium reveal: the piece rises in 3D, a bright glint crosses it, the code etches in, then it follows the hand */
-.res{perspective:1000px}
-.tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;--gx:30%;--gy:20%}
-.res .big{box-shadow:0 34px 60px -14px #000d,0 0 0 1px #ffffff26 inset;animation:rise 1.15s .3s cubic-bezier(.16,1,.3,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(46px) rotateX(24deg) rotateY(-26deg) scale(.88)}to{opacity:1;transform:none}}
-.res .big::after{background:linear-gradient(110deg,#fff0 36%,#ffffffd9 50%,#fff0 64%);mix-blend-mode:screen;transform:translateX(-130%);
- animation:sweep 1.25s 1.15s cubic-bezier(.45,0,.2,1) forwards;z-index:3}
-.res .big::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:linear-gradient(110deg,#fff0 40%,#ffffff66 50%,#fff0 60%);
- mix-blend-mode:screen;transform:translateX(-130%);animation:idle 6.5s 4s ease-in-out infinite}
-@keyframes idle{0%{transform:translateX(-130%)}28%,100%{transform:translateX(130%)}}
-.glare{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;mix-blend-mode:overlay;
- background:radial-gradient(circle at var(--gx) var(--gy),#ffffffb3,#fff0 55%);animation:fadein .8s 2.2s forwards}
-@keyframes fadein{to{opacity:1}}
-.res .big .cd{clip-path:inset(0 100% 0 0);animation:etch 1s 1.7s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes etch{to{clip-path:inset(0 0 0 0)}}
+/* one-time reveal, then still. Only transform + opacity are animated (GPU-composited, smooth on old phones).
+   bar: turns in once and settles, one soft light sweep. lira: the card rises, the coin flips in once, light crosses the coin. */
+.res{perspective:1200px}
+.res .big{box-shadow:0 30px 50px -16px #000c;backface-visibility:hidden}
+.res .bar.big{animation:bar-in 1.7s .2s cubic-bezier(.16,1,.3,1) both}
+@keyframes bar-in{0%{opacity:0;transform:translateY(36px) rotateY(-34deg) rotateX(6deg) scale(.94)}45%{opacity:1}100%{opacity:1;transform:none}}
+.res .big::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:60%;pointer-events:none;z-index:3;mix-blend-mode:normal;
+ background:linear-gradient(100deg,#fff0 0%,#fff3 35%,#ffffff8c 50%,#fff3 65%,#fff0 100%);transform:translateX(-120%);opacity:1;
+ animation:light 1.3s 1.45s cubic-bezier(.45,0,.25,1) forwards}
+@keyframes light{to{transform:translateX(260%)}}
+.res .lcard.big{animation:card-in 1.2s .2s cubic-bezier(.16,1,.3,1) both}
+@keyframes card-in{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+.res .lcard.big::after{display:none}
+.res .coin{position:relative;overflow:hidden;animation:coin-in 1.5s .45s cubic-bezier(.2,.85,.25,1) both}
+@keyframes coin-in{0%{opacity:0;transform:rotateY(-540deg) scale(.7)}35%{opacity:1}100%{opacity:1;transform:none}}
+.res .coin::after{content:"";position:absolute;inset:-20%;background:linear-gradient(100deg,#fff0 30%,#ffffffa6 50%,#fff0 70%);
+ transform:translateX(-120%);animation:light 1.1s 1.85s cubic-bezier(.45,0,.25,1) forwards}
+.res .big .cd{opacity:0;transform:translateY(6px);animation:num-in .8s 1.9s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes num-in{to{opacity:1;transform:none}}
+.tilt{transform:none}
+/* result hierarchy: piece first and large, then a small verified mark, the number, the facts */
+.res-hero{padding-top:34px}
+.res-hero .res{margin-top:0}
+.res .bar.big{width:200px;height:338px;padding:22px 12px}
+.res .bar.real.big .z{font-size:24px}.res .bar.real.big .w{font-size:15px}.res .bar.real.big .cd{font-size:16px}
+.res .lcard.big{width:250px;height:250px}.res .lcard.big .coin{width:128px;height:128px}
+.res .big{-webkit-tap-highlight-color:transparent}
+.res .bar.big.shine::after{animation:light-tap 1.1s cubic-bezier(.45,0,.25,1) forwards}
+.res .lcard.big.shine .coin::after{animation:light-tap 1s cubic-bezier(.45,0,.25,1) forwards}
+@keyframes light-tap{from{transform:translateX(-120%)}to{transform:translateX(260%)}}
+.vpill{display:inline-flex;align-items:center;gap:6px;margin-top:26px;padding:5px 12px 5px 14px;border:1px solid #7fd19b55;border-radius:99px;
+ color:#9ee0b4;font-size:13.5px;font-weight:500;opacity:0;animation:fade .6s 2.1s ease-out forwards}
+.vpill .ltr{color:#9ee0b499}
+h1.pname{font-weight:300;font-size:26px;margin:10px 0 0}
+@keyframes fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.vpill{animation:none;opacity:1}}
 .when{margin-top:14px;font-size:13.5px;color:#bfb39a}
 .typed{margin-top:16px;display:inline-block;border:1px solid #ffffff33;padding:8px 14px;font-size:14px;color:#e8dcc4}
 .typed b{font-family:"Courier New",monospace;font-size:20px;letter-spacing:2px;color:#fff;direction:ltr;display:inline-block;margin-inline-start:6px}
@@ -129,7 +150,7 @@ footer p{margin-top:4px}
 .ex{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:14px;color:var(--mute);flex-wrap:wrap}
 .ex button{flex:1;min-height:44px;border:1px dashed var(--line);background:#fff;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
 .ex button i{font-style:normal;margin-inline-end:6px;font-family:Arial,sans-serif;font-weight:700}.ex button:first-of-type i{color:var(--ok)}.ex button:last-of-type i{color:var(--bad)}
-@media (prefers-reduced-motion:reduce){.arrow,.seal,.hero.ok .seal path{animation:none}.hero.ok .seal path{stroke-dashoffset:0}.res .big,.res .big::after,.res .big::before,.res .big .cd,.glare{animation:none!important}.res .big::after,.res .big::before,.glare{display:none}.res .big .cd{clip-path:none}}
+@media (prefers-reduced-motion:reduce){.arrow,.seal,.hero.ok .seal path{animation:none}.hero.ok .seal path{stroke-dashoffset:0}.res .big,.res .big::after,.res .big .cd,.res .coin,.res .coin::after{animation:none!important}.res .big::after,.res .coin::after{display:none}.res .big .cd{opacity:1;transform:none}}
 @media (min-width:760px){
  h1{font-size:46px}.hero{padding:76px 0 84px}.body{padding:60px 0 90px}
  .actions{flex-direction:row}.actions .btn{flex:1}
@@ -151,9 +172,8 @@ footer p{margin-top:4px}
 <script>(function(){var q=location.pathname.split("/"),k=q.indexOf("c");if(k<0||!q[k+1])return;var c=decodeURIComponent(q[k+1]).toUpperCase().slice(0,12);
 document.getElementById("tc").textContent=c;document.getElementById("typed").hidden=false;})();</script>
 <section class="body"><div class="wrap">
-<div class="callout bad"><b>قد تكون هذه القطعة مزوّرة، فلا تشترِها قبل أن تتأكّد من زينو.</b><br>
-قارن ما كتبته بالرقم الموجود على القطعة حرفاً حرفاً، ثمّ أعد المحاولة.
-<div class="en">This number is not in ZEINO's register: the piece may be fake. Do not buy it before checking with ZEINO. Compare what you typed with the piece, character by character, and try again.</div></div>
+<div class="callout bad"><b>قد تكون هذه القطعة مزوّرة. لا تشترِها قبل أن تتأكّد من زينو.</b>
+<div class="en">This piece may be fake. Do not buy it before checking with ZEINO.</div></div>
 <div class="actions"><a class="btn solid" href="/verify/">أعد المحاولة</a><a class="btn gold call" href="tel:+963933693339"><span>اتصل بزينو</span><span class="ltr nw">0933 69 333 9</span></a><a class="btn" href="/">الصفحة الرئيسية</a></div>
 </div></section>
 </main>
