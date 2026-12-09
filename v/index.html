@@ -244,6 +244,7 @@ var i=document.getElementById("code"),m=document.getElementById("msg"),go=docume
 document.querySelectorAll(".pick").forEach(function(b){b.addEventListener("click",function(){
  document.querySelectorAll(".pick").forEach(function(x){x.classList.toggle("on",x===b);});
  var eg=document.querySelector(".ex button");if(eg)eg.setAttribute("data-c",b.getAttribute("data-g")==="lira"?"ZE88Z8MJ":"MZ0076A");
+ if(eg&&(i.value==="MZ0076A"||i.value==="ZE88Z8MJ")){i.value=eg.getAttribute("data-c");i.dispatchEvent(new Event("input"));}
  document.querySelectorAll(".guide").forEach(function(g){g.classList.toggle("on",g.id==="g-"+b.dataset.g);});
  document.getElementById("step3").classList.add("on");
  document.getElementById("g-"+b.dataset.g).scrollIntoView({behavior:"smooth",block:"start"});});});
