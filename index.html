@@ -37,6 +37,8 @@ nav .logo svg{height:20px;width:auto;fill:currentColor;display:block}
 nav ul{display:flex;gap:30px;list-style:none;font-size:14.5px;margin-inline-start:auto}
 nav ul a{opacity:.82;transition:.2s}nav ul a:hover{opacity:1;color:var(--gold2)}
 nav .lang{font-size:13px;border:1px solid #ffffff40;padding:6px 12px;cursor:pointer;background:none;color:inherit;font-family:inherit}
+nav .nbtn{flex:none;font-size:14px;font-weight:600;padding:8px 16px;border-radius:99px;background:var(--gold);color:var(--ink);white-space:nowrap;transition:.2s}
+nav .nbtn:hover{background:var(--gold2)}
 nav.solid{background:#14110dee;backdrop-filter:blur(10px);box-shadow:0 1px 0 #ffffff14}
 /* hero */
 .hero{min-height:100vh;background:radial-gradient(ellipse 60% 55% at 30% 52%,#3b2e17 0%,#1b160f 45%,var(--ink) 75%);color:#f3ead7;position:relative;overflow:hidden;display:flex;align-items:center}
@@ -119,6 +121,8 @@ footer a:hover{color:var(--gold2)}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.stage img{animation:none}}
 @media (max-width:900px){
  nav ul{display:none}
+ nav .wrap{gap:12px}
+ nav .nbtn{margin-inline-start:auto;font-size:13.5px;padding:7px 14px}
  .hero .wrap,.vgrid,.bars,.branches{grid-template-columns:1fr}
  .cols{grid-template-columns:1fr 1fr;gap:12px}
  .col div{inset-inline:14px;bottom:14px}.col h3{font-size:18px}
@@ -136,10 +140,10 @@ footer a:hover{color:var(--gold2)}
  <a class="logo" href="#top" aria-label="ZEINO"><svg viewBox="0 -1490 9031 1490" role="img" aria-label="ZEINO"><path d="M50 0V-312L607 -959Q646 -1004 685.5 -1048.5Q725 -1093 767 -1138H64V-1490H1280V-1178L730 -528Q693 -484 654.0 -440.0Q615 -396 575 -352H1286V0ZM2112.32 0V-1490H3266.32V-1138H2528.32V-914H3209.32V-574H2528.32V-352H3266.32V0ZM4518.64 -1490V0H4102.64V-1490ZM5374.960000000001 0V-1490H5798.960000000001L6161.960000000001 -905Q6187.960000000001 -863 6229.960000000001 -787.0Q6271.960000000001 -711 6315.960000000001 -631Q6312.960000000001 -721 6311.960000000001 -806.0Q6310.960000000001 -891 6310.960000000001 -944V-1490H6726.960000000001V0H6302.960000000001L5963.960000000001 -544Q5931.960000000001 -595 5885.460000000001 -676.5Q5838.960000000001 -758 5785.960000000001 -855Q5789.960000000001 -754 5790.460000000001 -671.5Q5790.960000000001 -589 5790.960000000001 -544V0ZM8267.28 24Q8064.280000000001 24 7899.780000000001 -65.0Q7735.280000000001 -154 7639.280000000001 -325.5Q7543.280000000001 -497 7543.280000000001 -744Q7543.280000000001 -993 7639.280000000001 -1165.0Q7735.280000000001 -1337 7899.780000000001 -1425.5Q8064.280000000001 -1514 8267.28 -1514Q8470.28 -1514 8634.28 -1425.5Q8798.28 -1337 8894.78 -1165.0Q8991.28 -993 8991.28 -744Q8991.28 -496 8894.78 -324.5Q8798.28 -153 8634.28 -64.5Q8470.28 24 8267.28 24ZM8267.28 -336Q8414.28 -336 8492.78 -443.5Q8571.28 -551 8571.28 -744Q8571.28 -938 8492.78 -1046.0Q8414.28 -1154 8267.28 -1154Q8121.280000000001 -1154 8042.280000000001 -1046.0Q7963.280000000001 -938 7963.280000000001 -744Q7963.280000000001 -551 8042.280000000001 -443.5Q8121.280000000001 -336 8267.28 -336Z"/></svg></a>
  <ul>
   <li><a href="#collections" data-i="nav_col">المجموعات</a></li>
-  <li><a href="#verify" data-i="nav_verify">التحقّق</a></li>
   <li><a href="#heritage" data-i="nav_story">قصتنا</a></li>
   <li><a href="#branches" data-i="nav_contact">فروعنا</a></li>
  </ul>
+ <a class="nbtn" href="/verify/" data-i="nav_btn">تحقّق من قطعة</a>
  <button class="lang" id="lang">English</button>
 </div></nav>
 
@@ -150,7 +154,7 @@ footer a:hover{color:var(--gold2)}
   <p data-i="lead">ذهبٌ ومجوهرات من صنع زينو، من حلب القديمة إلى سوق الذهب في اللاذقية. أطقم وأساور وجنازير بعيار 18 و21، وليرات وسبائك بعيار 24 — ولكل قطعة رقمها وضمانها.</p>
   <div class="cta">
    <a class="btn solid" href="#collections" data-i="cta_col">اكتشف المجموعات</a>
-   <a class="btn ghost" href="#verify" data-i="cta_verify">تحقّق من قطعتك</a>
+   <a class="btn ghost" href="/verify/" data-i="cta_verify">تحقّق من قطعتك</a>
   </div>
  </div>
  <div class="stage" aria-hidden="true">
@@ -180,33 +184,6 @@ footer a:hover{color:var(--gold2)}
   <a class="col rv" href="https://www.instagram.com/zeino_jewelry" rel="noopener"><img src="assets/col-liras.webp" alt="" loading="lazy"><div><span data-i="c5s">عيار 21 و24</span><h3 data-i="c5">ليراتٌ ذهبية</h3></div></a>
   <a class="col rv" href="#bars"><img src="assets/col-bars.webp" alt="" loading="lazy"><div><span data-i="c6s">ذهب خالص 995</span><h3 data-i="c6">سبائك زينو</h3></div></a>
  </div>
-</div></section>
-
-<section class="verify" id="verify"><div class="wrap vgrid">
- <div>
-  <div class="head rv" style="margin-bottom:34px">
-   <div class="eyebrow" data-i="v_eye">التحقّق</div>
-   <h2 data-i="v_h">ثلاث خطوات لتتأكّد</h2>
-   <p data-i="v_p">كل سبيكة وليرة من زينو تحمل رقماً خاصاً بها. لا تحتاج أي تطبيق، يكفي الهاتف.</p>
-  </div>
-  <ol class="steps rv">
-   <li><div><h3 data-i="s1h">افتح صفحة التحقّق</h3><p data-i="s1" data-html>امسح رمز QR على البطاقة، أو افتح <b class="ltr">zeinogold.com/v</b></p></div></li>
-   <li><div><h3 data-i="s2h">تأكّد من العنوان</h3><p data-i="s2" data-html>يجب أن تفتح الصفحة على <b class="ltr">zeinogold.com</b> فقط، وليس أي عنوان آخر.</p></div></li>
-   <li><div><h3 data-i="s3h">اكتب الرقم</h3><p data-i="s3">اكتب الرقم الموجود على قطعتك، فتظهر لك صفحتها من زينو.</p></div></li>
-  </ol>
-  <div class="warn rv" data-i="warn">إذا ظهرت «غير موثّق» أو «ملغى»، أو اختلف أي رقم، فلا تشترِ القطعة قبل أن تتأكّد من زينو.</div>
-  <div class="demo-cta rv"><a class="btn solid" href="verify/" data-i="code_go">أدخل رمز قطعتك</a><a class="btn ghost" href="demo/" data-i="demo_ok">جرّب: قطعة أصلية</a><a class="btn ghost" href="c/DEMO2FAK/" data-i="demo_bad">جرّب: بطاقة مزوّرة</a></div>
- </div>
- <a class="phone rv" href="demo/" aria-label="demo"><div class="screen">
-  <div class="bn">ZEINO</div><div style="color:#bfae84;font-size:11px;letter-spacing:3px">SINCE 1964</div>
-  <div class="ok">✓</div>
-  <h4>منتج أصلي موثّق من زينو</h4>
-  <div class="sn"><small>الرقم التسلسلي · SERIAL No.</small><b>ZB10-00001</b></div>
-  <div class="row"><span>المنتج</span><span>سبيكة ذهب</span></div>
-  <div class="row"><span>الوزن</span><span class="ltr">10 g</span></div>
-  <div class="row"><span>العيار</span><span class="ltr">995 (24K)</span></div>
-  <div class="url ltr">🔒 zeinogold.com/c/••••••••</div>
- </div></a>
 </div></section>
 
 <section class="newbars" id="bars"><div class="wrap">
@@ -253,7 +230,7 @@ footer a:hover{color:var(--gold2)}
 </div></footer>
 
 <script>
-const EN={nav_col:"Collections",nav_verify:"Verify",nav_story:"Our story",nav_contact:"Stores",eyebrow:"ZEINO Gold &amp; Jewellery · Since 1964",
+const EN={nav_col:"Collections",nav_btn:"Verify a piece",nav_story:"Our story",nav_contact:"Stores",eyebrow:"ZEINO Gold &amp; Jewellery · Since 1964",
 h1:"Trust,<br><em>without limits.</em>",lead:"Gold and jewellery made by ZEINO, from Old Aleppo to the Latakia gold souk. Sets, bangles and chains in 18K and 21K, liras and bars in 24K — every piece with its own number and guarantee.",
 cta_col:"Explore the collections",cta_verify:"Verify your piece",f1t:"Made by ZEINO",f1:"18K, 21K and 24K",f2t:"Serial-number guarantee",f2:"Every piece numbered, for life",
 f3t:"Official verification",f3:'A page for every piece on <span class="ltr">zeinogold.com</span>',
