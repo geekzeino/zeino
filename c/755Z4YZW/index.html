@@ -162,6 +162,16 @@ h1.pname{font-weight:300;font-size:26px;margin:10px 0 0}
 .res{animation:float 6s 3s ease-in-out infinite;will-change:transform}
 @media (prefers-reduced-motion:reduce){.res,.res .bar.big::after,.res .lira .face::after{animation:none!important}}
 .bar.real .hm{display:none}.bar.real .foot{justify-content:center}
+/* bar text groups sized up: less empty gold, closer to the real stamp */
+.bar.real .z{font-size:22px;letter-spacing:5px}.bar.real .w{font-size:13px;line-height:1.4}.bar.real .cd{font-size:14px}
+.bar.real.big .z{font-size:34px;letter-spacing:6px}.bar.real.big .w{font-size:19px;line-height:1.4;letter-spacing:1px}.bar.real.big .cd{font-size:21px;letter-spacing:1.5px;padding:4px 8px}
+/* idle sheen: brighter band, every 6 s, so it reads on gold */
+.res .bar.big::after{background:linear-gradient(100deg,#fff0 0%,#ffffff40 35%,#ffffffb8 50%,#ffffff40 65%,#fff0 100%)}
+.res .bar.big::after{animation:light 1.3s 1.45s cubic-bezier(.45,0,.25,1) forwards,sheen 6s 3.5s cubic-bezier(.45,0,.25,1) infinite}
+.res .bar.big.shine::after{animation:light-tap 1.1s cubic-bezier(.45,0,.25,1) forwards,sheen 6s 3.5s cubic-bezier(.45,0,.25,1) infinite}
+.res-hero .res .lira .face::after{animation:light 1.1s 1.7s cubic-bezier(.45,0,.25,1) forwards,sheen 6s 3.5s cubic-bezier(.45,0,.25,1) infinite}
+.res-hero .res .lira.big.shine .face::after{animation:light-tap 1s cubic-bezier(.45,0,.25,1) forwards,sheen 6s 3.5s cubic-bezier(.45,0,.25,1) infinite}
+@media (prefers-reduced-motion:reduce){.res .bar.big::after,.res-hero .res .lira .face::after{animation:none!important}}
 /* lira = coin model */
 .lira{position:relative;width:176px;height:176px;border-radius:50%;margin:0 auto;
  background:repeating-conic-gradient(#b8871a 0 3deg,#ecc85e 3deg 6deg);
